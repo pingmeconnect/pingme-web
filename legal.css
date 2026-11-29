@@ -1,0 +1,153 @@
+/* Shared styles for PingMe legal pages (privacy, terms, refund) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #060e20;
+  color: #cbd5e1;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: linear-gradient(180deg, #071226 0%, #0b1d3a 52%, #180f38 100%);
+  min-height: 100dvh;
+}
+
+a { color: #22d3ee; text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+
+.legal-header {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: .02em;
+}
+
+.legal-brand img { width: 36px; height: 36px; border-radius: 10px; }
+
+.legal-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.legal-card {
+  background: rgba(15, 23, 42, .72);
+  border: 1px solid rgba(34, 211, 238, .18);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}
+
+.legal-card h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.legal-effective {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.legal-intro {
+  margin: 0 0 26px;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.legal-card h2 {
+  margin: 30px 0 10px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #f8fafc;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(34, 211, 238, .14);
+}
+
+.legal-card h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #22d3ee;
+}
+
+.legal-card p { margin: 0 0 12px; font-size: 15px; }
+
+.legal-card ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.legal-card li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.legal-card li::marker { color: #db2777; }
+
+.legal-card strong { color: #f8fafc; }
+
+.legal-contact {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, .07);
+  border: 1px solid rgba(34, 211, 238, .2);
+}
+
+.legal-contact p { margin: 0 0 4px; font-size: 14px; }
+
+.legal-back {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #db2777, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.legal-back:hover { text-decoration: none; filter: brightness(1.08); }
+
+/* Global footer (used on policy pages and index.html) */
+.site-footer {
+  border-top: 1px solid rgba(34, 211, 238, .14);
+  background: rgba(2, 6, 23, .6);
+  color: #94a3b8;
+  text-align: center;
+  padding: 26px 20px 30px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.site-footer p { margin: 0 0 6px; }
+.site-footer .footer-links { margin: 14px 0 10px; font-weight: 700; }
+.site-footer .footer-links a { color: #e2e8f0; padding: 0 6px; }
+.site-footer .footer-copy { margin-top: 12px; font-size: 12px; color: #64748b; }
+
+@media (max-width: 600px) {
+  .legal-card { padding: 24px 18px; border-radius: 14px; }
+  .legal-card h1 { font-size: 25px; }
+  .legal-card h2 { font-size: 17px; }
+  .legal-card p, .legal-card li { font-size: 14px; }
+  .site-footer .footer-links a { display: inline-block; padding: 4px 8px; }
+}
