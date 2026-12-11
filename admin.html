@@ -11,6 +11,7 @@
 @media(max-width:720px){body{font-size:12px;padding-bottom:72px}.topbrand{height:auto;min-height:62px;padding:8px 10px;gap:9px;background:linear-gradient(90deg,#fff 0 130px,#092d7b 130px 100%)}.topbrand img{flex:0 0 105px;width:105px;max-height:44px;padding:3px}.brandtitle{font-size:14px}.brandmeta{font-size:9px}.shell{display:block;padding:8px}.sidebar{display:none}.panelhead{padding:12px;border-radius:12px}.panelhead h1{font-size:15px}.panelhead p{font-size:9px}.userchip{font-size:0}.userchip .avatar{font-size:12px}.stats{gap:7px}.stat{padding:9px;gap:8px}.staticon{width:34px;height:34px;font-size:17px}.stat strong{font-size:18px}.stat small{font-size:9px}.overviewgrid{gap:7px}.metric{padding:9px;gap:6px}.metric b{font-size:16px}.cols2,.split,.profilegrid{grid-template-columns:1fr}.card{padding:11px}.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.action{padding:9px 3px}.formgrid{grid-template-columns:1fr}.highlightstrip{grid-template-columns:repeat(2,1fr)}.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:10;bottom:0;left:0;right:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#082b78;border-top:2px solid var(--gold);box-shadow:0 -5px 18px #092b7625}.bottomnav button{border:0;background:transparent;color:#dce8ff;font-size:9px;font-weight:800;display:grid;justify-items:center;gap:2px;padding:3px 0}.bottomnav button span{font-size:17px}.bottomnav button.active{color:#ffdc7c}.qrrow{grid-template-columns:1fr auto;gap:5px}.qrrow .format{grid-column:1/-1}.tablewrap table{min-width:690px}.panelhead .btn{padding:8px;font-size:9px}.userchip div:last-child{display:none}}
 @media(max-width:380px){.topbrand img{width:88px}.brandtitle{font-size:12px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:16px}.metric b{font-size:14px}}
 </style>
+<script>/* a password reset link that lands here goes to the set-new-password page */if(/type=recovery|error_description/.test(location.hash))location.replace('/admin-reset/'+location.hash);</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -190,7 +191,7 @@ document.getElementById('pmResetPassword').addEventListener('click',async()=>{
  const email=document.getElementById('pmLoginEmail').value.trim().toLowerCase();
  const err=document.getElementById('pmAuthError');err.textContent='';
  if(!email){err.textContent='Enter your admin email first.';return}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/admin-reset/'});
  err.textContent=error?error.message:'If the email is registered, a password reset link has been sent. Check your inbox.';
 });
 document.getElementById('pmLoginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});

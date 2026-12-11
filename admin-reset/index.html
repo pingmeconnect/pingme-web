@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set a new admin password · PingMe</title>
+<link rel="icon" href="/assets/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#081f5c,#17469a);font:15px/1.5 Inter,system-ui,Arial,sans-serif;color:#152b57}
+.card{background:#fff;border-radius:18px;padding:26px;width:min(420px,100%);box-shadow:0 20px 60px #0005}
+h1{margin:0 0 6px;font-size:22px;color:#102b69}
+p{margin:0 0 14px;color:#536381;font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px;color:#102b69}
+input{width:100%;padding:12px;border:1px solid #cbd7eb;border-radius:9px;font:inherit;font-size:16px}
+input:focus{outline:none;border-color:#4386ef;box-shadow:0 0 0 3px #4386ef22}
+.hint{font-size:12px;margin:6px 0 0}
+.btn{display:block;width:100%;margin-top:18px;border:0;border-radius:10px;padding:13px;background:#1d5fe0;color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.light{background:#eef4ff;color:#16418d}
+.msg{margin-top:12px;font-size:14px;min-height:20px}
+.err{color:#c62842}.ok{color:#12844a}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="loading"><h1>Set a new admin password</h1><p>Checking your reset link…</p></div>
+
+  <form id="pwForm" class="hidden" novalidate>
+    <h1>Set a new admin password</h1>
+    <p>Signed in from your reset link as <b id="who"></b>. Choose a new password for the PingMe admin panel.</p>
+    <label for="newPw">New password</label>
+    <input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="pwRule">
+    <p class="hint" id="pwRule">At least 8 characters, with a letter and a number.</p>
+    <label for="newPw2">Confirm new password</label>
+    <input id="newPw2" type="password" autocomplete="new-password" maxlength="72" required>
+    <button class="btn" id="saveBtn" type="submit">Save new password</button>
+    <div class="msg" id="formMsg" role="alert" aria-live="polite"></div>
+  </form>
+
+  <div id="done" class="hidden">
+    <h1>Password updated</h1>
+    <p>Your new admin password is saved. Sign in with it now.</p>
+    <a class="btn" href="/admin">Go to admin login</a>
+  </div>
+
+  <div id="bad" class="hidden">
+    <h1>This reset link isn't working</h1>
+    <p id="badText">The link may have expired or already been used. Go back to the admin login, enter your admin email and press "Send password reset email" to get a fresh link.</p>
+    <a class="btn light" href="/admin">Back to admin login</a>
+  </div>
+</main>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://vlmlcwzyfummpwxuitcn.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_a2PPtTLwt8Uf1CcW6ZsWKg_YOZ1E9BC';
+  var ADMIN_EMAIL = 'pingmeconnect@gmail.com';
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) { ['loading', 'pwForm', 'done', 'bad'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); };
+
+  /* an error from Supabase arrives in the link itself, for example an expired link */
+  var hashParams = new URLSearchParams(location.hash.slice(1));
+  var queryParams = new URLSearchParams(location.search);
+  var linkError = hashParams.get('error_description') || queryParams.get('error_description');
+  if (linkError) { $('badText').textContent = linkError.replace(/\+/g, ' ') + '. Go back to the admin login and press "Send password reset email" to get a fresh link.'; show('bad'); return; }
+
+  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  var ready = false;
+  function useSession(session) {
+    if (ready || !session) return;
+    ready = true;
+    var email = (session.user && session.user.email || '').toLowerCase();
+    if (email !== ADMIN_EMAIL) {
+      db.auth.signOut();
+      $('badText').textContent = 'This page is only for the PingMe admin account. Customers can reset their password from the My Account page.';
+      show('bad');
+      return;
+    }
+    $('who').textContent = email;
+    /* clear the one-time tokens from the address bar */
+    history.replaceState(null, '', location.pathname);
+    show('pwForm');
+    $('newPw').focus();
+  }
+  db.auth.onAuthStateChange(function (event, session) {
+    if (event === 'PASSWORD_RECOVERY' || event === 'SIGNED_IN') useSession(session);
+  });
+  (async function () {
+    var code = queryParams.get('code');
+    if (code) { try { await db.auth.exchangeCodeForSession(code); } catch (e) {} }
+    var res = await db.auth.getSession();
+    if (res.data && res.data.session) useSession(res.data.session);
+    setTimeout(function () { if (!ready) show('bad'); }, 4000);
+  })();
+
+  var RULE = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/;
+  $('pwForm').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var a = $('newPw').value, b = $('newPw2').value, msg = $('formMsg'), btn = $('saveBtn');
+    msg.className = 'msg err';
+    if (!RULE.test(a)) { msg.textContent = 'Use at least 8 characters, with a letter and a number.'; return; }
+    if (a !== b) { msg.textContent = 'The two passwords do not match.'; return; }
+    btn.disabled = true; btn.textContent = 'Saving…'; msg.textContent = '';
+    var r = await db.auth.updateUser({ password: a });
+    btn.disabled = false; btn.textContent = 'Save new password';
+    if (r.error) { msg.textContent = r.error.message || 'Could not save the new password. Please try again.'; return; }
+    $('newPw').value = $('newPw2').value = '';
+    await db.auth.signOut();
+    show('done');
+  });
+})();
+</script>
+<script src="/assets/pw-eye.js" defer></script>
+</body>
+</html>
