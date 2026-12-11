@@ -25,12 +25,7 @@
   cid.addEventListener("input", function () { cid.value = cid.value.toUpperCase().replace(/[^A-Z0-9-]/g, ""); });
   otp.addEventListener("input", function () { otp.value = otp.value.replace(/\D/g, "").slice(0, 6); });
 
-  document.getElementById("toggle").addEventListener("click", function (e) {
-    var show = pw.type === "password";
-    pw.type = pw2.type = show ? "text" : "password";
-    e.target.textContent = show ? "Hide" : "Show";
-    e.target.setAttribute("aria-pressed", String(show));
-  });
+  /* show/hide is now the eye button on each box, from /assets/pw-eye.js */
 
   form.addEventListener("submit", async function (ev) {
     ev.preventDefault(); clearMsg();

@@ -52,7 +52,7 @@ footer{text-align:center;color:var(--muted);padding:26px 16px;font-size:12px}
   <h1>Welcome to your PingMe account</h1>
   <p class="muted">Sign in with your <b>registered email</b> or <b>mobile number</b> and your PingMe password.</p>
   <div class="field"><label for="email">Email or mobile number</label><input id="email" type="text" autocomplete="username" inputmode="email" placeholder="you@example.com  or  9876543210" required></div>
-  <div class="field"><label for="loginPassword">Password</label><div style="display:flex;gap:8px"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your PingMe password" style="flex:1"><button type="button" id="showPw" class="secondary" aria-label="Show or hide password">Show</button></div></div>
+  <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your PingMe password"></div>
   <button id="signInPw">Sign in</button>
   <p class="small" style="margin:14px 0 0"><a href="#" id="forgotLink">Forgot your password?</a> &nbsp;·&nbsp; <a href="/activate/" style="font-weight:800">New here? Activate my account →</a></p>
   <div id="forgotBox" class="hidden" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
@@ -247,7 +247,7 @@ const PM_API='https://pingme-api.pingmeconnect.workers.dev',PM_WA='919150047587'
 let recoveryMode=/type=recovery/.test(location.hash);
 db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')recoveryMode=true});
 const PW_RULE=/^(?=.*[A-Za-z])(?=.*\d).{8,72}$/;
-$('showPw').onclick=()=>{const i=$('loginPassword'),s=i.type==='password';i.type=s?'text':'password';$('showPw').textContent=s?'Hide':'Show'};
+/* show/hide is now the eye button from /assets/pw-eye.js */
 $('signInPw').onclick=async()=>{
  const id=$('email').value.trim(),pw=$('loginPassword').value;
  if(!id||!pw){showStatus('loginMessage','Enter your email or mobile number and your password.','warning');return}
@@ -555,4 +555,5 @@ async function notify(){
 }
 })();
 </script>
+<script src="/assets/pw-eye.js" defer></script>
 </body></html>
