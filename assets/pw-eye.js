@@ -16,11 +16,12 @@
     s.textContent =
       '.pw-eye-wrap{position:relative;display:block;width:100%;flex:1 1 auto;min-width:0}' +
       '.pw-eye-wrap>input{width:100%;padding-right:48px!important}' +
-      'button.pw-eye-btn{all:unset;box-sizing:border-box;position:absolute;top:50%;right:4px;transform:translateY(-50%);' +
-      'width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;color:#4b5d80;-webkit-tap-highlight-color:transparent}' +
-      'button.pw-eye-btn:hover{color:#1d4ed8;background:#eef4ff}' +
+      'button.pw-eye-btn{all:unset;box-sizing:border-box!important;position:absolute!important;top:50%;right:4px!important;left:auto!important;transform:translateY(-50%)!important;' +
+      'width:40px!important;height:40px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;' +
+      'display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;cursor:pointer;color:#4b5d80!important;-webkit-tap-highlight-color:transparent}' +
+      'button.pw-eye-btn:hover{color:#1d4ed8!important;background:#eef4ff!important}' +
       'button.pw-eye-btn:focus-visible{outline:2px solid #2563eb;outline-offset:1px}' +
-      'button.pw-eye-btn[aria-pressed="true"]{color:#1d4ed8}';
+      'button.pw-eye-btn[aria-pressed="true"]{color:#1d4ed8!important}';
     document.head.appendChild(s);
   }
   function add(input) {
@@ -52,6 +53,11 @@
     /* hide again before the form is sent, so the browser treats it as a password */
     if (input.form) input.form.addEventListener('submit', function () { set(false); }, true);
     wrap.appendChild(b);
+    /* keep the eye centred on the box even when the box has outer margins */
+    var place = function () { if (input.offsetHeight) b.style.top = (input.offsetTop + input.offsetHeight / 2) + 'px'; };
+    place();
+    if (window.ResizeObserver) new ResizeObserver(place).observe(input);
+    input.addEventListener('focus', place);
   }
   function scan(root) {
     var list = (root.querySelectorAll ? root : document).querySelectorAll('input[type="password"]');
