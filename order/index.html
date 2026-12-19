@@ -52,8 +52,8 @@ a.link{color:var(--blue);font-weight:700}
 <label>WhatsApp mobile number * <small>(this becomes your registered number; alerts come here)</small></label><input id="mobile" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile">
 <label>Email address *</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
 <label>Delivery address *</label><textarea id="address" maxlength="300" autocomplete="street-address" placeholder="House / flat no., street, area, landmark"></textarea>
-<div class="row2"><div><label>City / town *</label><input id="city" maxlength="60" autocomplete="address-level2"></div><div><label>Pincode *</label><input id="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div></div>
-<label>State *</label><select id="state" autocomplete="address-level1"><option value="">Choose state</option></select>
+<div class="row2"><div><label>City / town *</label><input id="city" aria-label="City / town" maxlength="60" autocomplete="address-level2"></div><div><label>Pincode *</label><input id="pincode" aria-label="Pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div></div>
+<label>State *</label><select id="state" aria-label="State" autocomplete="address-level1"><option value="">Choose state</option></select>
 <input id="website" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
 </div>
 <div class="warn"><b>Genuine-use declaration</b><br>PingMe is for genuine personal use only: to let someone reach you about your vehicle, keys or belongings. It must not be used to harass, threaten, spam, mislead or cause harm, or for any illegal purpose. Misuse can lead to suspension of your QR codes without refund, and PingMe may share records with the police or a court as required by law.

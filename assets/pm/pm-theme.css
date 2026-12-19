@@ -116,3 +116,12 @@ html[data-pm=admin] .btn.gold,html[data-pm=admin] .panelhead .btn{color:#120F45}
 @media(max-width:380px){html[data-pm=account] header .btn,html[data-pm=account] .top .btn{white-space:normal;max-width:46vw;padding:10px 12px}}
 html[data-pm=guide]{overflow-x:clip}html[data-pm=guide] body{overflow-x:clip}
 html[data-pm=guide] [onclick*=print],html[data-pm=guide] .print,html[data-pm=guide] header button:last-of-type{color:#120F45!important}
+/* a11y: contrast fixes found by axe */
+html[data-pm] .btn.secondary{color:#120F45}
+html[data-pm=activate] .lead,html[data-pm=activate] .hint,html[data-pm] .hint{color:#4b4780}
+html[data-pm=legal] header small,html[data-pm=legal] .brand small,html[data-pm=legal] header p{color:#d9d5ff}
+html[data-pm=legal] footer,html[data-pm=legal] footer *{color:#4b4780}
+html[data-pm=legal] p a,html[data-pm=legal] li a{text-decoration:underline}
+html[data-pm] .btn.secondary{color:#120F45!important}
+html[data-pm=activate] .foot{color:#4b4780!important}
+html[data-pm=legal] header small,html[data-pm=legal] .brand small{color:#d9d5ff!important}
