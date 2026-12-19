@@ -57,19 +57,19 @@
   function dock(opts){
     var d=document.createElement("div");d.className="pm-dock";
     if(opts.lang!==false)d.appendChild(mk("pmLangSw","English",function(){setLang(lang==="ta"?"en":"ta")}));
-    if(opts.sound){d.appendChild(mk("pmSoundSw","Sound off",function(){var v=!Sound.on();Sound.set(v);if(v)Sound.speak()}));Sound.set(Sound.on())}
-    document.body.appendChild(d)}
+    if(opts.sound){d.appendChild(mk("pmSoundSw","Sound off",function(){var v=!Sound.on();Sound.set(v);if(v)Sound.speak()}))}
+    document.body.appendChild(d);if(opts.sound)Sound.set(Sound.on())}
   function init(){
     var h=document.documentElement,page=h.getAttribute("data-pm")||"";
     var only=h.hasAttribute("data-pm-soundonly");
-    if(only){dock({sound:true,lang:false});if(/pages\.dev$/.test(location.hostname)){var s0=document.createElement("div");s0.className="pm-staging";s0.textContent="STAGING PREVIEW · alerts and WhatsApp messages are simulated";document.body.appendChild(s0)}return}
+    if(only){dock({sound:true,lang:false});if(!/^((www\.)?pingmeconnect\.in|pingme-web-dhb\.pages\.dev)$/.test(location.hostname)){var s0=document.createElement("div");s0.className="pm-staging";s0.textContent="STAGING PREVIEW · alerts and WhatsApp messages are simulated";document.body.appendChild(s0)}return}
     if(page==="order"){[].forEach.call(document.querySelectorAll(".ta"),function(e){e.remove()})}
     if(!document.getElementById("pmLangSw"))dock({sound:h.hasAttribute("data-pm-sound")});
     mo=new MutationObserver(onMut);
     var saved=ls(KEY),pref=saved||((navigator.language||"").toLowerCase().indexOf("ta")===0?"ta":"en");
     setLang(pref,false);observe();
     /* staging banner: shown on every host except production */
-    if(/pages\.dev$/.test(location.hostname)){var s=document.createElement("div");s.className="pm-staging";s.textContent="STAGING PREVIEW · alerts and WhatsApp messages are simulated";document.body.appendChild(s);document.body.style.paddingTop="26px"}
+    if(!/^((www\.)?pingmeconnect\.in|pingme-web-dhb\.pages\.dev)$/.test(location.hostname)){var s=document.createElement("div");s.className="pm-staging";s.textContent="STAGING PREVIEW · alerts and WhatsApp messages are simulated";document.body.appendChild(s);document.body.style.paddingTop="26px"}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

@@ -1,9 +1,9 @@
-/* STAGING SAFETY GUARD. Active only on *.pages.dev preview hosts; does nothing on pingmeconnect.in.
+/* STAGING SAFETY GUARD. Active on every host except the production hosts (pingmeconnect.in, www, pingme-web-dhb.pages.dev); does nothing in production.
    On a preview, every request that would WRITE to the live backend (pingme-api Worker or Supabase) is answered with a
    harmless simulated success, so testing cannot send WhatsApp alerts, create orders, change credits or edit customers.
    Reads and sign-in calls pass through, so real logins can be tested safely. */
 (function(){
-  if(!/pages\.dev$/.test(location.hostname)||!window.fetch)return;
+  if(/^((www\.)?pingmeconnect\.in|pingme-web-dhb\.pages\.dev)$/.test(location.hostname)||!window.fetch)return; /* production hosts are exempt; every other host (previews, local, embeds) is guarded */
   var real=window.fetch.bind(window);
   var ALLOW=/\/auth\/v1\/(token|recover|user|logout)|\/api\/customer\/(login|secondary-verify)\b|\/api\/session\b|\/api\/prices|\/api\/payment-options|\/api\/ads|\/api\/ad-event/;
   var polls=0;
