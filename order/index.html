@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-pm="order"><head><script src="/assets/pm/pm-guard.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Order PingMe Starter Kit</title>
 <meta name="description" content="Order your PingMe Smart QR Tag Kit online. One scan. Instant connection.">
@@ -36,7 +36,7 @@ textarea{min-height:84px;resize:vertical}
 .thumb{max-width:100%;max-height:180px;border-radius:10px;border:1px solid var(--bd);margin-top:8px}
 .big{text-align:center;padding:26px 10px}.big .tick{width:70px;height:70px;border-radius:50%;background:#e1f6ee;color:var(--ok);font-size:40px;line-height:70px;margin:0 auto 10px}
 a.link{color:var(--blue);font-weight:700}
-</style></head>
+</style><link rel="stylesheet" href="/assets/pm/fonts.css"><link rel="stylesheet" href="/assets/pm/pm-dock.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap"><link rel="stylesheet" href="/assets/pm/pm-theme.css"></head>
 <body>
 <header><div class="in"><a href="/"><img src="/assets/pingme-logo.png" alt="PingMe" onerror="this.replaceWith(document.createTextNode('PingMe'))"></a><a href="/">← Home</a></div></header>
 <main>
@@ -179,4 +179,4 @@ $("submit").onclick=function(){if(submitting)return;var txn=$("txn").value.repla
   $("ono").textContent=x.j.order_no;show(5)}).catch(function(){submitting=false;b.disabled=false;b.textContent="Final submit order ✔";err("No internet connection. Please try again.")})};
 })();
 </script>
-</body></html>
+<script src="/assets/pm/pm-ta-order.js"></script><script src="/assets/pm/pm-ui.js"></script></body></html>

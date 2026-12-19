@@ -1,0 +1,118 @@
+/* PingMe premium theme: indigo, cream, signal orange. Layered on top of each page's own CSS.
+   Applies to order, account, activate, admin, admin-reset, guide and legal pages (html[data-pm]).
+   No page logic is touched. The logo file is never restyled beyond its container. */
+:root{
+  --pm-paper:#F3EDDF;--pm-paper2:#EAE2CF;--pm-card:#FFFBF0;
+  --pm-ink:#241F6B;--pm-deep:#120F45;--pm-mute:#4b4780;
+  --pm-orange:#ED4D22;--pm-orange-edge:#A92F0F;--pm-green:#1b7a43;--pm-green-edge:#0f4d29;--pm-red:#B3261E;--pm-gold:#FFD76A;
+  /* remap each page's own palette */
+  --navy:#241F6B;--navy2:#3C37A0;--blue:#3C37A0;--cyan:#3C37A0;--pink:#ED4D22;--gold:#FFD76A;
+  --bg:#F3EDDF;--paper:#F3EDDF;--white:#FFFBF0;--tx:#120F45;--ink:#120F45;--mu:#4b4780;--muted:#4b4780;
+  --bd:#241F6B33;--line:#241F6B33;--red:#B3261E;--ok:#1b7a43;--green:#1b7a43;--amber:#8a4b00;--purple:#3C37A0;
+  --shadow:0 4px 0 #120F45;
+}
+html[data-pm] body{background:var(--pm-paper);color:var(--pm-deep);font-family:"Public Sans","Noto Sans Tamil",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[data-pm] h1,html[data-pm] h2,html[data-pm] .panelhead h1{font-family:"Anybody","Public Sans","Noto Sans Tamil",system-ui,sans-serif;font-stretch:78%;font-weight:700;letter-spacing:0;color:var(--pm-ink)}
+html[data-pm] a{color:var(--pm-ink)}
+html[data-pm] :focus-visible{outline:3px solid var(--pm-orange);outline-offset:2px;border-radius:6px}
+
+/* header: indigo band, original logo kept in its white plate */
+html[data-pm] header,html[data-pm] .topbrand,html[data-pm] .legal-header{background:var(--pm-ink)!important;background-image:none!important;color:var(--pm-paper)!important;border-bottom:4px solid var(--pm-orange);box-shadow:none!important}
+html[data-pm] header a,html[data-pm] .topbrand a{color:var(--pm-paper)}
+html[data-pm] header img,html[data-pm] .topbrand img,html[data-pm] .brand img,html[data-pm] .side-logo img{background:#fff;border-radius:12px;border:3px solid var(--pm-deep);box-shadow:3px 3px 0 var(--pm-deep);padding:3px}
+html[data-pm] .tag{color:#d9d5ff!important}
+
+/* surfaces: cream card with a hard indigo edge */
+html[data-pm] .card,html[data-pm] .panel,html[data-pm] .secCard,html[data-pm] .stat,html[data-pm] .modalbox,html[data-pm] .paper,html[data-pm] .legal-card,html[data-pm] .box,html[data-pm] .metric,html[data-pm] .kpi,html[data-pm] .tile{
+  background:var(--pm-card)!important;border:3px solid var(--pm-ink)!important;border-radius:18px!important;box-shadow:5px 5px 0 var(--pm-deep)!important}
+html[data-pm] .metric,html[data-pm] .kpi,html[data-pm] .stat{box-shadow:4px 4px 0 var(--pm-deep)!important;border-radius:14px!important}
+html[data-pm] .hero,html[data-pm] .customerhero,html[data-pm] .highlightstrip{background:var(--pm-ink)!important;background-image:none!important;color:var(--pm-paper)!important;border:3px solid var(--pm-deep)!important;border-radius:18px!important;box-shadow:5px 5px 0 var(--pm-orange)!important}
+html[data-pm] .hero *{color:inherit}
+html[data-pm] .notice{background:#FFF1D6!important;border:2px solid var(--pm-ink)!important;border-radius:12px!important;color:var(--pm-deep)!important}
+html[data-pm] .notice.success,html[data-pm] .ok{background:#DDF3E4!important;color:var(--pm-green-edge)!important}
+html[data-pm] .notice.warning,html[data-pm] .warn{background:#FFE8B8!important}
+html[data-pm] .err,html[data-pm] .notice.error{color:var(--pm-red)!important;font-weight:700}
+html[data-pm] .muted,html[data-pm] small,html[data-pm] .sub,html[data-pm] .note{color:var(--pm-mute)!important}
+
+/* form fields */
+html[data-pm] input,html[data-pm] select,html[data-pm] textarea,html[data-pm] .search{background:#fff!important;border:2.5px solid var(--pm-ink)!important;border-radius:12px!important;color:var(--pm-deep)!important;font-family:inherit;box-shadow:inset 0 2px 0 #241f6b14;transition:box-shadow .15s,transform .15s}
+html[data-pm] input:focus,html[data-pm] select:focus,html[data-pm] textarea:focus{outline:none!important;box-shadow:0 0 0 4px #ED4D2255!important;border-color:var(--pm-orange)!important}
+html[data-pm] input::placeholder,html[data-pm] textarea::placeholder{color:#6b67a0}
+html[data-pm] label,html[data-pm] .field label{color:var(--pm-ink)!important;font-weight:700}
+html[data-pm] input[type=checkbox],html[data-pm] input[type=radio]{accent-color:var(--pm-orange)}
+
+/* tactile 3D keys */
+html[data-pm] .btn,html[data-pm] button,html[data-pm] .action,html[data-pm] a.btn,html[data-pm] .linkBtn.key{
+  --face:var(--pm-orange);--edge:var(--pm-orange-edge);--fg:var(--pm-deep);--lift:5px;
+  position:relative;background:var(--face)!important;color:var(--fg)!important;border:0!important;border-radius:14px!important;
+  font-family:"Public Sans","Noto Sans Tamil",sans-serif;font-weight:800;text-decoration:none;cursor:pointer;
+  box-shadow:0 var(--lift) 0 var(--edge),0 calc(var(--lift) + 7px) 14px #120f4538!important;
+  transform:translateY(0);transition:transform .09s ease,box-shadow .09s ease,filter .15s}
+html[data-pm] .btn:hover,html[data-pm] button:hover:not(:disabled),html[data-pm] .action:hover{filter:brightness(1.05);transform:translateY(-1px)}
+html[data-pm] .btn:active,html[data-pm] button:active:not(:disabled),html[data-pm] .action:active{transform:translateY(var(--lift))!important;box-shadow:0 0 0 var(--edge),0 2px 4px #120f4540!important}
+html[data-pm] button:disabled,html[data-pm] .btn:disabled{filter:grayscale(.6) opacity(.65);cursor:not-allowed;transform:none!important}
+html[data-pm] .secondary,html[data-pm] .outline,html[data-pm] .btn.light,html[data-pm] .btn.ghost,html[data-pm] .backBtn,html[data-pm] .tabs a,html[data-pm] .close{
+  --face:var(--pm-card);--edge:#B9AE93;--fg:var(--pm-ink)!important;border:2.5px solid var(--pm-ink)!important}
+html[data-pm] .btn.green{--face:var(--pm-green);--edge:var(--pm-green-edge);--fg:#fff}
+html[data-pm] .btn.red{--face:var(--pm-red);--edge:#6d1511;--fg:#fff}
+html[data-pm] .btn.gold{--face:var(--pm-gold);--edge:#B8912A;--fg:var(--pm-deep)}
+html[data-pm] .btn.small{--lift:3px}
+html[data-pm] .tabs button,html[data-pm] .nav button,html[data-pm] .bottomnav button{--face:var(--pm-card);--edge:#B9AE93;--fg:var(--pm-ink);--lift:3px;box-shadow:0 3px 0 var(--edge)!important;border:2px solid var(--pm-ink)!important}
+html[data-pm] .tabs button.active,html[data-pm] .nav button.active,html[data-pm] .nav button:hover,html[data-pm] .bottomnav button.active{--face:var(--pm-ink);--edge:var(--pm-deep);--fg:var(--pm-paper)!important}
+html[data-pm] .nav button{text-align:left;color:var(--pm-paper)!important;--face:#3C37A0;--edge:var(--pm-deep);--fg:var(--pm-paper)}
+html[data-pm] .sidebar{background:var(--pm-ink)!important;background-image:none!important;border-right:4px solid var(--pm-orange)}
+html[data-pm] .sidebar,html[data-pm] .sidebar *{color:var(--pm-paper)}
+html[data-pm] .sidebar .nav button.active{--face:var(--pm-orange);--edge:var(--pm-orange-edge);--fg:var(--pm-deep)!important;color:var(--pm-deep)!important}
+html[data-pm] .tile{transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .18s}
+html[data-pm] .tile:hover,html[data-pm] .tile:focus-visible{transform:translate(-2px,-3px)!important;box-shadow:8px 9px 0 var(--pm-deep)!important}
+html[data-pm] .tile:active{transform:translate(3px,3px)!important;box-shadow:1px 1px 0 var(--pm-deep)!important}
+html[data-pm] .pill{background:#E4E1FF!important;color:var(--pm-ink)!important;border:2px solid var(--pm-ink)!important;border-radius:999px!important;font-weight:800}
+html[data-pm] .pill.off,html[data-pm] .pill.warn{background:#FFE8B8!important}
+
+/* tables (admin) */
+html[data-pm] table{border-collapse:separate;border-spacing:0}
+html[data-pm] th{background:var(--pm-ink)!important;color:var(--pm-paper)!important}
+html[data-pm] td{border-bottom:1.5px solid #241f6b22!important}
+html[data-pm] tr:hover td{background:#F7E9CF!important}
+html[data-pm] .tablewrap{border:3px solid var(--pm-ink);border-radius:14px;background:var(--pm-card)}
+html[data-pm] .modal{background:#120f45cc!important}
+
+/* order steps bar */
+html[data-pm] .steps i{background:#241f6b26!important;border-radius:6px;height:8px}
+html[data-pm] .steps i.on{background:var(--pm-orange)!important}
+
+/* motion: page entrance, success pop, loading shimmer */
+@keyframes pmRise{from{opacity:0;transform:translateY(14px) rotateX(8deg)}to{opacity:1;transform:none}}
+@keyframes pmPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes pmShim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes pmSpin{to{transform:rotate(360deg)}}
+html[data-pm] main>*,html[data-pm] .page.active>*,html[data-pm] .legal-card{animation:pmRise .5s cubic-bezier(.2,.9,.3,1) both}
+html[data-pm] .big .tick,html[data-pm] .notice.success{animation:pmPop .6s cubic-bezier(.2,1.4,.4,1) both}
+html[data-pm] .skel,html[data-pm] [class*=skeleton]{background:linear-gradient(90deg,#EAE2CF 25%,#FFFBF0 50%,#EAE2CF 75%);background-size:200% 100%;animation:pmShim 1.4s linear infinite;border-radius:10px}
+html[data-pm] .btn.pm-busy,html[data-pm] button.pm-busy{pointer-events:none}
+html[data-pm] .btn.pm-busy::after,html[data-pm] button.pm-busy::after{content:"";display:inline-block;width:1em;height:1em;margin-left:.6em;vertical-align:-.15em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pmSpin .7s linear infinite}
+
+/* QR "scan line" over any QR preview */
+html[data-pm] #qrStage,html[data-pm] .qrbox,html[data-pm] .qr{position:relative;overflow:hidden;border-radius:14px}
+html[data-pm] #qrStage::after,html[data-pm] .qrbox::after,html[data-pm] .qr::after{content:"";position:absolute;left:0;right:0;top:-12%;height:12%;background:linear-gradient(transparent,#ED4D2288,transparent);animation:pmScan 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes pmScan{0%{top:-12%}100%{top:110%}}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-pm] *,.pm-sw,.pm-sw i,.pm-sw i::after{animation:none!important;transition:none!important}
+  html[data-pm] .btn:hover,html[data-pm] button:hover{transform:none}
+}
+@media (max-width:520px){html[data-pm] .card,html[data-pm] .panel{border-radius:14px!important;box-shadow:4px 4px 0 var(--pm-deep)!important}}
+
+/* admin: hard-coded blues in the page's own CSS */
+html[data-pm=admin] #pmAuthGate{background:radial-gradient(900px 500px at 80% -10%,#3a3396 0,transparent 60%),linear-gradient(160deg,#241F6B,#120F45)!important}
+html[data-pm=admin] .panelhead{background:linear-gradient(110deg,#241F6B,#120F45)!important;border:3px solid #120F45!important;box-shadow:4px 4px 0 #ED4D22!important}
+html[data-pm=admin] .nav button:hover,html[data-pm=admin] .nav button.active{background:#ED4D22!important;color:#120F45!important;box-shadow:0 3px 0 #A92F0F!important}
+html[data-pm=admin] .bottomnav{background:#241F6B!important;border-top:4px solid #ED4D22!important}
+html[data-pm=admin] .avatar{color:#241F6B!important}
+html[data-pm=admin] .pmQA button{color:#241F6B!important;border:2px solid #241F6B!important;background:#FFFBF0!important}
+html[data-pm=admin] .panelhead h1,html[data-pm=admin] .panelhead h2,html[data-pm=admin] .panelhead h3,html[data-pm=admin] .panelhead *{color:#FFFBF0}
+html[data-pm=admin] .panelhead p{color:#d9d5ff}
+html[data-pm=admin] .btn.gold,html[data-pm=admin] .panelhead .btn{color:#120F45}
+@media(max-width:380px){html[data-pm=account] header .btn,html[data-pm=account] .top .btn{white-space:normal;max-width:46vw;padding:10px 12px}}
+html[data-pm=guide]{overflow-x:clip}html[data-pm=guide] body{overflow-x:clip}
+html[data-pm=guide] [onclick*=print],html[data-pm=guide] .print,html[data-pm=guide] header button:last-of-type{color:#120F45!important}

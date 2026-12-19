@@ -233,7 +233,7 @@
       "<div class='pm-stage'><div class='pm-ring'></div><div class='pm-ring r2'></div><div class='pm-ring r3'></div>" +
       "<div class='pm-logo3d'><img src='/assets/pingme-logo.png' alt='PingMe'></div>" +
       "<div class='pm-welcome'>Welcome to PingMe</div><div class='pm-tag'>One Scan. Instant Connection.</div></div>" +
-      "<div class='pm-skip'>🔊 TAP FOR WELCOME SOUND</div>";
+      "<div class='pm-skip'>" + (soundOpt() ? "🔊 TAP FOR WELCOME SOUND" : "") + "</div>";
     var spoken = false, gone = false, busy = false, whooshed = false;
     /* Warm, smiling South-Indian greeting. Uses a recorded voice if /assets/welcome-en.mp3 or welcome-ta.mp3 exists, else the phone's own en-IN / ta-IN voice. */
     function pickVoice(ta) {
@@ -263,8 +263,10 @@
         setTimeout(function () { if (!spoken) busy = false; }, 900);
       } catch (e) { busy = false; }
     }
+    /* welcome voice and chime are opt-in: off unless the visitor turned sound on (toggle, remembered in localStorage) */
+    function soundOpt() { try { return localStorage.getItem("pmSound") === "1"; } catch (e) { return false; } }
     function speak() {
-      if (spoken || busy) return;
+      if (spoken || busy || !soundOpt()) return;
       try { if (typeof pingmeSoundEnabled !== "undefined" && !pingmeSoundEnabled) return; } catch (e) {}
       busy = true;
       try {
@@ -280,7 +282,7 @@
     }
     try { if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () {}; } } catch (e) {}
     function whoosh() {
-      if (whooshed) return;
+      if (whooshed || !soundOpt()) return;
       try {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         var c = new AC(); if (c.state !== "running") { c.close(); return; } whooshed = true;
