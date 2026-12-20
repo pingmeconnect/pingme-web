@@ -125,3 +125,6 @@ html[data-pm=legal] p a,html[data-pm=legal] li a{text-decoration:underline}
 html[data-pm] .btn.secondary{color:#120F45!important}
 html[data-pm=activate] .foot{color:#4b4780!important}
 html[data-pm=legal] header small,html[data-pm=legal] .brand small{color:#d9d5ff!important}
+html[data-pm=activate]{--pm-ink:#081d40;--pm-deep:#071932;--pm-paper:#eff5ff;--pm-card:#fff;--pm-orange:#ff962c;--pm-orange-edge:#c85600}
+html[data-pm=activate] .brand img.logo{content:url(/assets/ping-signal.svg);background:#fff;padding:5px;border-radius:12px;object-fit:contain}
+html[data-pm=activate] .brand{background:linear-gradient(110deg,#03152f,#07346d)!important}

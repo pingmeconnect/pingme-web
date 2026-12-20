@@ -1,0 +1,67 @@
+:root:root{--navy:#071d43;--navy2:#0a367f;--blue:#075edf;--pink:#075edf;--cyan:#058eda;--gold:#ff982f;--paper:#f4f7fc;--bg:#f4f7fc}
+body:is(.p-order,.p-account,.p-activate,.p-admin){background:linear-gradient(145deg,#e5efff,#f7faff 42%,#edf4ff);min-height:100vh}
+body img[src$="ping-signal.svg"]{background:white;padding:5px;border-radius:10px;object-fit:contain;max-width:100%}
+.p-order header,.p-account header,.p-admin .topbrand{background:linear-gradient(105deg,#03132c,#0b3372);color:#fff}
+.p-order header a,.p-account header .tag,.p-admin .topbrand .brandtitle{color:white}
+.p-order main,.p-activate .shell{border-radius:24px}
+.p-order input,.p-order textarea,.p-order select,.p-account input,.p-activate input{font-size:16px;border-radius:12px}
+.p-order .btn:not(.light):not(.gold),.p-activate button[type=submit]{background:linear-gradient(120deg,#006afa,#074dc8);color:white;border-radius:16px}
+.p-scan #splashScreen{background:radial-gradient(circle at 50% 40%,#0c489b,#051632 70%)}
+.p-scan #appShell.theme-dark{background:radial-gradient(ellipse at 60% 0%,#113668,#05132b 64%)}
+.p-scan #appShell .cat-card.active{border-color:#36c1ff;box-shadow:0 0 0 2px #1381ff,0 6px 20px #006eff26}
+.p-scan #sendBtn:not(:disabled){background:linear-gradient(115deg,#066cf2,#0648c6);color:white;box-shadow:0 4px 0 #042d83}
+.p-admin #koSearch{box-sizing:border-box;font-size:16px}
+:focus-visible{outline:3px solid #078cf8;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,a{transition:none!important}}
+html[data-pm]:root{--pm-paper:#eff5ff;--pm-paper2:#e4edff;--pm-card:#fff;--pm-ink:#071d43;--pm-deep:#05132b;--pm-mute:#425775;--pm-orange:#ff932e;--pm-orange-edge:#c65400;--ink:#071d43;--line:#ceddf2;--pm-green:#007448;--pm-green-edge:#035333}
+html[data-pm] header,html[data-pm] .topbrand{background:linear-gradient(110deg,#03152f,#07346d)!important}
+html[data-pm] input:not([type=checkbox]):not([type=radio]),html[data-pm] select,html[data-pm] textarea{border:1.5px solid #a3b9d4!important;box-shadow:none!important}
+html[data-pm] .card,html[data-pm] .panel{border:1px solid #c8d7e9!important;box-shadow:0 8px 26px #1029500c!important}
+.p-scan #appShell{--ink:#092245;--deep:#06162f;--paper:#eef5ff;--signal:#ff9230;--edge:#bf530d}
+.p-scan #appShell .hero-composition{height:clamp(84px,13vh,145px);border:0;box-shadow:none;border-radius:16px}
+.p-scan #appShell .hero-banner-image{object-position:center 49%}
+.p-scan #appShell .app-header{background:#071933;color:white;border:none}
+.p-scan #appShell .app-header p{color:white}
+.p-scan #appShell .cat-card,.p-scan #appShell .tpl-pill{box-shadow:0 3px #112f5e;border-radius:14px}
+.p-scan #appShell .cat-card.active{background:#0560da!important;color:white!important;--fg:white;box-shadow:0 0 0 2px #44bfff}
+.p-scan #appShell #sendBtn,.p-scan #appShell #sendBtn *{color:white!important;--fg:white}
+.p-scan #appShell #sendBtn{background:#0861d8!important}
+.p-scan #appShell #sendBtn:disabled{opacity:.65}
+.p-scan .pm-dock,body.p-order .pm-dock{position:static!important;justify-content:center;margin:10px auto}
+.p-scan .pm-dock .pm-sw{height:36px}
+.p-order header .in{flex-wrap:wrap}
+body.p-scan{background:#041126!important}
+.p-scan #appShell{border:none;min-height:100svh;background:linear-gradient(165deg,#061429,#0c2e56 70%,#061429)!important}
+.p-scan #appShell .brand-tagline{display:none}
+.p-scan #appShell .brand-pill,.p-scan #appShell .lang-pill{border:0!important;box-shadow:none!important;background:white!important;border-radius:12px!important;padding:4px 10px!important}
+.p-scan #appShell .brand-pill img{padding:0;height:29px}
+.p-scan #appShell .lang-pill{min-height:38px}
+.p-scan #appShell #screen1{padding:10px 14px 15px!important;gap:10px;justify-content:flex-start}
+.p-scan #screen1>*{margin-top:0!important}
+.p-scan #appShell .hero-composition{position:relative;height:clamp(78px,16svh,159px);flex-shrink:0;overflow:hidden}
+#shotTitle{position:absolute;inset:0;background:linear-gradient(90deg,#021327ee,transparent 75%);display:flex;align-items:center;padding:0 59% 0 15px;font:800 clamp(16px,5vw,24px)/1.15 system-ui;color:white;text-wrap:balance}
+.p-scan #appShell .cat-card,.p-scan #appShell .tpl-pill,.p-scan #appShell .surface-card,.p-scan #appShell #photoLabel,.p-scan #appShell #locationBtn,.p-scan #appShell #customNote{border:1px solid #cbdcf4!important;background:white!important;box-shadow:none!important;color:#0a2043!important;border-radius:14px!important}
+.p-scan #appShell #screen1 .cat-card{padding:7px 2px!important;min-height:62px}
+.p-scan #appShell .cat-card img{height:27px;width:27px}
+.p-scan #appShell #screen1 .cat-card.active{background:#0866e4!important;border-color:#42beff!important}
+.p-scan #appShell #screen1 .cat-card.active span{color:white!important}
+.p-scan #appShell #screen1 .tpl-pill{min-height:45px;padding:6px 12px!important}
+.p-scan #appShell #screen1 .tpl-pill.active{background:#d7edff!important;border:2px solid #21a6ff!important}
+.p-scan #appShell #screen1 .surface-card{padding:8px}
+.p-scan #appShell #screen1 :is(#customNote,#photoLabel,#locationBtn){min-height:44px;padding:8px!important;background:#f1f6ff!important}
+.p-scan #appShell #screen1 #sendBtn{min-height:50px;padding:11px!important;box-shadow:0 4px 0 #053475!important}
+.p-scan #appShell #screen1 .pm-dock{margin:8px auto!important}
+@media(prefers-reduced-motion:no-preference){
+.p-scan .hero-banner-image{animation:pushIn 1.5s ease-out}
+@keyframes pushIn{from{transform:scale(1.14)}to{transform:scale(1)}}
+.p-scan .cat-card.active{animation:lift .3s ease-out}
+@keyframes lift{from{transform:perspective(500px) rotateX(16deg) translateZ(-20px)}}
+}
+.p-scan #screen1 .screen1-footer,.p-scan #screen1 .screen1-footer *{color:#c1d2eb!important;opacity:1}
+.p-admin #pmAuthGate{background:linear-gradient(100deg,#021126ec,#031432aa),url(/assets/cinema-car.webp) center/cover!important}
+.p-admin #pmAuthGate .authcard:before{content:"";display:block;width:142px;height:42px;background:url(/assets/ping-signal.svg) left center/contain no-repeat;margin-bottom:16px}
+.p-admin #pmAuthGate .authcard,.p-account .card{border-radius:22px!important;border:0!important}
+.p-admin #pmAuthGate .authcard button:first-of-type{border-radius:12px}
+@media(max-height:700px){.p-scan #appShell #screen1{gap:6px}.p-scan #appShell .hero-composition{height:75px}}
+.pm-staging{pointer-events:none}body.p-scan:has(.pm-staging){padding-top:36px}
+.p-scan #appShell #screen1 :is(#photoLabel,#locationBtn) {font-size:12px!important;gap:4px;padding:6px!important;overflow-wrap:anywhere}.p-scan #screen1 .cat-card span[data-i18n]{font-size:13px!important;overflow-wrap:anywhere}.p-scan #shotTitle{font-size:17px;line-height:1.38;padding-right:50%;overflow-wrap:anywhere}

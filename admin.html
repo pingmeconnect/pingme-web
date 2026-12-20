@@ -124,11 +124,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .pmQA{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}
 .pmQA button{border:1px solid #dbe7fb;background:#fff;border-radius:14px;padding:12px;text-align:left;font-weight:800;color:#153c87;box-shadow:0 6px 16px #12315b0d;display:flex;gap:8px;align-items:center}
 </style>
-<link rel="stylesheet" href="/assets/pm/fonts.css"><link rel="stylesheet" href="/assets/pm/pm-dock.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap"><link rel="stylesheet" href="/assets/pm/pm-theme.css"></head>
-<body>
-<header class="topbrand"><img src="assets/pingme-logo.png" alt="PingMe logo"><div><div class="brandtitle">Admin Panel</div></div><div class="pmQuick"><input id="pmQuickIn" type="search" autocomplete="off" placeholder="🔎 Find customer: name, mobile or ID"><div id="pmQuickRes"></div></div><button class="btn gold" id="pmSignOut" style="margin-left:auto;white-space:nowrap">Sign out</button></header>
+<link rel="stylesheet" href="/assets/pm/fonts.css"><link rel="stylesheet" href="/assets/pm/pm-dock.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap"><link rel="stylesheet" href="/assets/pm/pm-theme.css"><link rel="stylesheet" href="/assets/brand26.css"></head>
+<body class="p-admin">
+<header class="topbrand"><img src="assets/ping-signal.svg" alt="PingMe logo"><div><div class="brandtitle">Admin Panel</div></div><div class="pmQuick"><input id="pmQuickIn" type="search" autocomplete="off" placeholder="🔎 Find customer: name, mobile or ID"><div id="pmQuickRes"></div></div><button class="btn gold" id="pmSignOut" style="margin-left:auto;white-space:nowrap">Sign out</button></header>
 <div class="shell">
-<aside class="sidebar"><div><div class="side-logo"><img src="assets/pingme-logo.png" alt="PingMe"></div><nav class="nav" id="sideNav">
+<aside class="sidebar"><div><div class="side-logo"><img src="assets/ping-signal.svg" alt="PingMe"></div><nav class="nav" id="sideNav">
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button data-page="customers"><span class="ico">♙</span>Customers</button><button data-page="add"><span class="ico">＋</span>Add Customer</button><button data-page="kits"><span class="ico">▣</span>Kits &amp; codes</button><button data-page="qr"><span class="ico">▦</span>QR Studio</button><button data-page="credits"><span class="ico">◉</span>Credits & Billing</button><button data-page="communication"><span class="ico">✉</span>Messages</button><button data-page="meta"><span class="ico">◈</span>Meta & Billing</button><button data-page="orders"><span class="ico">▣</span>Orders & Dispatch</button><button data-page="reports"><span class="ico">▥</span>Reports & Analytics</button><button data-page="reviews"><span class="ico">★</span>Customer Reviews</button><button data-page="audit"><span class="ico">◎</span>Scanner Details</button><button data-page="backup"><span class="ico">☁</span>Backup & System Health</button><button data-page="announcements"><span class="ico">📣</span>Offers &amp; updates</button><button data-page="ads"><span class="ico">🖼</span>Scan-page ads</button><button data-page="settings"><span class="ico">⚙</span>Settings</button>
 </nav></div><div class="sidefoot"><div class="online">● System Online</div><div>PingMe Secure Admin Workspace</div><div style="margin-top:7px">ONE SCAN. INSTANT CONNECTION.</div></div></aside>
 <main class="workspace">
@@ -1475,11 +1475,12 @@ var nav=document.querySelector('.sidebar nav');var btns=[];var set=function(){bt
 (function(){
 var ST=[['new','New (payment to check)'],['paid','Paid ✔'],['packed','Packed'],['dispatched','Dispatched'],['delivered','Delivered'],['cancelled','Cancelled']];
 var COL={new:'#c0362c',paid:'#b7791f',packed:'#6b46c1',dispatched:'#1764df',delivered:'#12805c',cancelled:'#6b7280'};
-var cache=[],filter='all';
+var searchTerm='';var cache=[],filter='all';
 function fmtD(t){try{return new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}catch(e){return t}}
 async function pmRenderKitOrders(){
  var el=document.getElementById('page-orders');if(!el)return;
- el.innerHTML='<div class="panelhead"><div><h1>▣ Orders & Dispatch</h1><p>Orders from the website order form. Check the money, pack, dispatch and message the customer.</p></div><button class="btn light small" id="koRefresh">↻ Refresh</button></div><div id="koBody"><p class="footerhint">Loading orders…</p></div>';
+ el.innerHTML='<div class="panelhead"><div><h1>▣ Orders & Dispatch</h1><p>Orders from the website order form. Check the money, pack, dispatch and message the customer.</p></div><button class="btn light small" id="koRefresh">↻ Refresh</button></div><input type="search" id="koSearch" aria-label="Find order" placeholder="Order, phone, name, kit or tracking number" style="width:100%;padding:12px;border-radius:12px;border:1px solid #acaace"><details style="margin:10px 0"><summary>Fulfilment checklist</summary><ol><li>Match the amount and UTR to your bank record before marking Paid.</li><li>Check the assigned kit code and delivery address. Test the printed QR without sending an alert.</li><li>Count 4 vehicle stickers, 2 keychains and 20 mini stickers. Include the customer ID and activation guide.</li><li>Record the courier and tracking number after handover. Check delivery with the courier.</li><li>For account setup, direct the customer to pingmeconnect.in/activate/ with their registered mobile. Never ask for the code.</li></ol></details><div id="koBody"><p class="footerhint">Loading orders…</p></div>';
+ var field=document.getElementById('koSearch');field.value=searchTerm;field.oninput=function(){searchTerm=field.value;draw()};
  document.getElementById('koRefresh').onclick=pmRenderKitOrders;
  try{var r=await pmApi('/api/admin/kit-orders');cache=r.orders||[]}catch(e){document.getElementById('koBody').innerHTML='<p class="footerhint">Could not load orders: '+safe(e.message)+'. Run sql/kit_orders.sql in Supabase and deploy the new Worker.</p>';return}
  draw()}
@@ -1487,8 +1488,8 @@ function draw(){
  var host=document.getElementById('koBody');if(!host)return;
  var counts={};cache.forEach(function(o){counts[o.status]=(counts[o.status]||0)+1});
  var tabs='<div class="btnrow" style="margin:6px 0 10px;flex-wrap:wrap">'+[['all','All ('+cache.length+')']].concat(ST.map(function(s){return[s[0],s[1].split(' (')[0]+' ('+(counts[s[0]]||0)+')']})).map(function(t){return'<button class="btn '+(filter===t[0]?'':'light')+' small" data-kf="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
- var list=cache.filter(function(o){return filter==='all'||o.status===filter});
- host.innerHTML=tabs+(list.length?'<div class="btnrow" style="margin-bottom:8px"><button class="btn light small" id="koExport">Export CSV</button><span class="footerhint">'+list.length+' orders in this view</span></div>':'')+(list.length?list.map(card).join(''):'<p class="footerhint">No orders here yet.</p>');
+ var list=cache.filter(function(o){return (filter==='all'||o.status===filter)&&[o.order_no,o.name,o.mobile,o.kit_code,o.tracking_no].join(' ').toLowerCase().includes(searchTerm.trim().toLowerCase())});
+ host.innerHTML='<div style="padding:12px;background:#241f6b;color:white;border-radius:12px">Check payment '+(counts.new||0)+' · Pack '+(counts.paid||0)+' · Ship '+(counts.packed||0)+' · Track '+(counts.dispatched||0)+'</div>'+tabs+(list.length?'<div class="btnrow" style="margin-bottom:8px"><button class="btn light small" id="koExport">Export CSV</button><span class="footerhint">'+list.length+' orders in this view</span></div>':'')+(list.length?list.map(card).join(''):'<p class="footerhint">No orders here yet.</p>');
  var ke=document.getElementById('koExport');if(ke)ke.onclick=function(){pmDownload('pingme-orders-'+(filter==='all'?'all':filter)+'-'+new Date().toISOString().slice(0,10)+'.csv',pmCsv(list.map(function(o){var c={};for(var k in o)if(!/proof|screenshot/i.test(k))c[k]=o[k];return c})))};
  host.querySelectorAll('[data-kf]').forEach(function(b){b.onclick=function(){filter=b.dataset.kf;draw()}});
  host.querySelectorAll('[data-ko]').forEach(function(box){wire(box)})}

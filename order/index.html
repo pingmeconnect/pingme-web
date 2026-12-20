@@ -36,24 +36,34 @@ textarea{min-height:84px;resize:vertical}
 .thumb{max-width:100%;max-height:180px;border-radius:10px;border:1px solid var(--bd);margin-top:8px}
 .big{text-align:center;padding:26px 10px}.big .tick{width:70px;height:70px;border-radius:50%;background:#e1f6ee;color:var(--ok);font-size:40px;line-height:70px;margin:0 auto 10px}
 a.link{color:var(--blue);font-weight:700}
-</style><link rel="stylesheet" href="/assets/pm/fonts.css"><link rel="stylesheet" href="/assets/pm/pm-dock.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap"><link rel="stylesheet" href="/assets/pm/pm-theme.css"></head>
-<body>
-<header><div class="in"><a href="/"><img src="/assets/pingme-logo.png" alt="PingMe" onerror="this.replaceWith(document.createTextNode('PingMe'))"></a><a href="/">← Home</a></div></header>
+</style><link rel="stylesheet" href="/assets/pm/fonts.css"><link rel="stylesheet" href="/assets/pm/pm-dock.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap"><link rel="stylesheet" href="/assets/pm/pm-theme.css"><link rel="stylesheet" href="/assets/brand26.css"></head>
+<body class="p-order">
+<header><div class="in"><a href="/"><img src="/assets/ping-signal.svg" alt="PingMe" onerror="this.replaceWith(document.createTextNode('PingMe'))"></a><a href="/">← Home</a></div></header>
 <main>
 <div class="steps"><i id="s1" class="on"></i><i id="s2"></i><i id="s3"></i><i id="s4"></i></div>
 <div id="err" class="err hide"></div>
 
 <!-- STEP 1 -->
 <section id="p1">
+<div style="display:flex;gap:14px;align-items:center;background:#f1efff;padding:12px;border-radius:16px;margin:12px 0"><img src="/assets/cinema-kit.webp" alt="Sample illustration" width="90" style="max-width:24%"><div><b id="kitSum">Starter Kit · ₹599</b><div id="kitDesc" style="font-size:14px"></div><a href="/refund-policy/">Shipping &amp; returns</a> · <a href="/legal/contact.html">Support</a></div></div>
+<script>
+function kitInfo(p={}){
+let ta=document.documentElement.lang==='ta';let price=p.kit||599,renew=p.renewal||99
+document.getElementById('kitSum').textContent=(ta?'ஸ்டார்டர் கிட்':'Starter Kit')+' · ₹'+price
+document.getElementById('kitDesc').textContent=ta?'26 பொருட்கள் · இலவச டெலிவரி · முதல் வருடம் 360 அலர்ட்கள் · புதுப்பிக்க ஆண்டுக்கு ₹'+renew:'26 pieces · Free delivery · 360 alerts in year one · Renewal ₹'+renew+'/year'
+}
+let product={};kitInfo();new MutationObserver(()=>kitInfo(product)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+fetch('https://pingme-api.pingmeconnect.workers.dev/api/prices').then(r=>r.json()).then(p=>kitInfo(product=p)).catch(()=>{})
+</script>
 <h1>Order your PingMe Starter Kit</h1><p class="ta">உங்கள் PingMe ஸ்டார்டர் கிட்டை ஆர்டர் செய்யுங்கள்</p>
 <div class="card">
 <h2>Step 1 · Your details <span class="ta">உங்கள் விவரங்கள்</span></h2>
-<label>Full name *</label><input id="name" autocomplete="name" maxlength="60" placeholder="Name as you want it on your account">
+<label for="name">Full name *</label><input id="name" autocomplete="name" maxlength="60" placeholder="Name as you want it on your account">
 <label>WhatsApp mobile number * <small>(this becomes your registered number; alerts come here)</small></label><input id="mobile" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile">
-<label>Email address *</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
-<label>Delivery address *</label><textarea id="address" maxlength="300" autocomplete="street-address" placeholder="House / flat no., street, area, landmark"></textarea>
-<div class="row2"><div><label>City / town *</label><input id="city" aria-label="City / town" maxlength="60" autocomplete="address-level2"></div><div><label>Pincode *</label><input id="pincode" aria-label="Pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div></div>
-<label>State *</label><select id="state" aria-label="State" autocomplete="address-level1"><option value="">Choose state</option></select>
+<label for="email">Email address *</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+<label for="address">Delivery address *</label><textarea id="address" maxlength="300" autocomplete="street-address" placeholder="House / flat no., street, area, landmark"></textarea>
+<div class="row2"><div><label for="city">City / town *</label><input id="city" aria-label="City / town" maxlength="60" autocomplete="address-level2"></div><div><label for="pincode">Pincode *</label><input id="pincode" aria-label="Pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div></div>
+<label for="state">State *</label><select id="state" aria-label="State" autocomplete="address-level1"><option value="">Choose state</option></select>
 <input id="website" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
 </div>
 <div class="warn"><b>Genuine-use declaration</b><br>PingMe is for genuine personal use only: to let someone reach you about your vehicle, keys or belongings. It must not be used to harass, threaten, spam, mislead or cause harm, or for any illegal purpose. Misuse can lead to suspension of your QR codes without refund, and PingMe may share records with the police or a court as required by law.
@@ -179,4 +189,4 @@ $("submit").onclick=function(){if(submitting)return;var txn=$("txn").value.repla
   $("ono").textContent=x.j.order_no;show(5)}).catch(function(){submitting=false;b.disabled=false;b.textContent="Final submit order ✔";err("No internet connection. Please try again.")})};
 })();
 </script>
-<script src="/assets/pm/pm-ta-order.js"></script><script src="/assets/pm/pm-ui.js"></script></body></html>
+<script src="/assets/pm/pm-ta-order.js"></script><script src="/assets/pm/pm-ui.js"></script><script>window.addEventListener('load',()=>{const dock=document.querySelector('.pm-dock'),host=document.querySelector('header .in');if(dock&&host)host.append(dock)})</script></body></html>
