@@ -231,7 +231,7 @@
     var sparks = ""; for (var i = 0; i < 22; i++) sparks += "<i class='pm-spark' style='left:" + Math.round(Math.random() * 100) + "%;bottom:-10px;animation-duration:" + (3 + Math.random() * 3).toFixed(1) + "s;animation-delay:" + (Math.random() * 2.5).toFixed(1) + "s'></i>";
     el.innerHTML = "<div class='pm-beam'></div><div class='pm-beam b2'></div>" + sparks +
       "<div class='pm-stage'><div class='pm-ring'></div><div class='pm-ring r2'></div><div class='pm-ring r3'></div>" +
-      "<div class='pm-logo3d'><img src='/assets/pingme-logo.png' alt='PingMe'></div>" +
+      "<div class='pm-logo3d'><img src='/assets/ping-signal.svg' alt='PingMe'></div>" +
       "<div class='pm-welcome'>Welcome to PingMe</div><div class='pm-tag'>One Scan. Instant Connection.</div></div>" +
       "<div class='pm-skip'>" + (soundOpt() ? "🔊 TAP FOR WELCOME SOUND" : "") + "</div>";
     var spoken = false, gone = false, busy = false, whooshed = false;

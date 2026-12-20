@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://pingmeconnect.in/">
 <title>PingMe — One Scan. Instant Connection.</title>
 
-<link rel="icon" href="/assets/icon-192.png">
+<link rel="icon" href="/assets/signal-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
@@ -279,7 +279,16 @@ footer.site .links2{margin:16px 0}footer.site .links2 a{margin-right:18px;font-w
 .waFloat.rdHide{opacity:0;pointer-events:none;transform:translateY(30px)}
 </style>
 <link rel="stylesheet" href="/assets/pm/pm-dock.css"><script src="/assets/pm/pm-guard.js"></script>
-<link rel="stylesheet" href="/assets/cinema.css"></head>
+<link rel="stylesheet" href="/assets/cinema.css"><style>
+#film{padding:0;background:#04132b;color:white;border:0;border-radius:20px;width:min(95vw,45vh,480px);max-height:96dvh;margin:auto}
+#film::backdrop{background:#000c}#film canvas{display:block;width:100%;height:auto}
+#film div{display:flex;align-items:center;gap:7px;padding:9px}
+#film input{flex:1;min-width:30px;accent-color:#19abff}
+#film button,#film a{color:white;background:#0862ca;border:0;border-radius:22px;padding:10px;font:700 14px system-ui;cursor:pointer;text-decoration:none}
+#film form button{position:absolute;top:9px;right:9px;font-size:21px;padding:5px 13px}
+.acts #watch{background:#fff;color:#061a36}.acts{gap:10px}
+@media(max-width:560px){.acts>*{font-size:13px;padding:12px 10px}.acts{gap:6px}}
+</style></head>
 <body>
 <header class="top"><div class="wrap nav">
 <a href="/" aria-label="PingMe home"><img class="logo" src="/assets/ping-night.svg" width="400" height="140" alt="PingMe — One Scan. Instant Connection."></a>
@@ -297,11 +306,12 @@ footer.site .links2{margin:16px 0}footer.site .links2 a{margin-right:18px;font-w
 <div class="wrap"><div class="pitch">
 <h1 data-ta="ஒரு ஸ்கேன்.<br><span>உடனே தொடர்பு.</span>">One scan.<br><span>Instant connection.</span></h1>
 <p data-ta="காரை நகர்த்த வேண்டுமா? தொலைந்த சாவி கிடைத்ததா? உங்கள் எண்ணைக் காட்டாமல் WhatsApp-ல் தகவல் பெறுங்கள்.">Get WhatsApp alerts about your car, keys or bag without sharing your number.</p>
-<div class="acts"><button data-play="0" data-ta="▷ டெமோ பார்க்க">▷ &nbsp; Try a scan</button><a href="#kit"><span data-ta="கிட் பார்க்க">Get kit</span> <span data-price="kit" data-pre="₹">₹599</span></a></div>
+<div class="acts"><button id="watch" data-ta="▶ 30 வினாடி வீடியோ">▶ Watch 30 sec</button><button data-play="0" data-ta="டெமோ பார்க்க">Try a scan</button><a href="#kit"><span data-ta="கிட் பார்க்க">Get kit</span> <span data-price="kit" data-pre="₹">₹599</span></a></div>
 </div></div></section>
 <div class="strip" id="journey"><div class="wrap"><div><b>01</b> <span data-ta="ஸ்கேன் செய்யவும்">Scan the tag</span></div><div><b>02</b> <span data-ta="தகவல் அனுப்பவும்">Send a message</span></div><div><b>03</b> <span data-ta="அலர்ட் பெறவும்">Get an alert</span></div></div></div>
 <section id="moments"><div class="wrap"><h2 data-ta="அன்றாட நிகழ்வுகள்">Everyday moments</h2>
 <div class="scenes"><button data-play="0"><img loading="lazy" alt="" src="/assets/cinema-car.webp"><span data-ta="வழியை மறைக்கும் கார்">Blocked car</span><i>▷</i></button><button data-play="1"><img loading="lazy" alt="" src="/assets/cinema-keys.webp"><span data-ta="தொலைந்த சாவி">Lost keys</span><i>▷</i></button><button data-play="2"><img loading="lazy" alt="" src="/assets/cinema-bag.webp"><span data-ta="காணாமல் போன பை">Missing bag</span><i>▷</i></button></div></div></section>
+<dialog id="film" aria-label="PingMe 30 second demo"><form method="dialog"><button aria-label="Close">×</button></form><canvas width="720" height="1280" aria-label="PingMe QR scan demonstration"></canvas><div><button id="pauseFilm">…</button><input aria-label="Seek" type="range" min="0" max="30" step=".1" value="0"><a href="#kit" data-ta="கிட் பார்க்க">Get kit</a></div></dialog><script defer src="/assets/reel.js"></script>
 <dialog id="simulation"><button id="dismiss" aria-label="Close">×</button><small data-ta="மாதிரி மட்டும் · தகவல் அனுப்பப்படாது">DEMO · No message will be sent</small>
 <div class="screen"><img id="shot" alt=""><div class="scanner"></div></div>
 <h3 id="situation"></h3><p id="sample" aria-live="polite"></p><button id="advance"></button>
@@ -347,15 +357,15 @@ footer.site .links2{margin:16px 0}footer.site .links2 a{margin-right:18px;font-w
 <div><h3 data-ta="PingMe-ல் உண்மையில் நடப்பவை">Real with PingMe</h3><ul><li data-ta="அலர்ட் உரிமையாளரின் WhatsApp-க்கு சென்றடையும்">The alert reaches the owner's WhatsApp</li><li data-ta="உரிமையாளரின் பதில் கண்டவரின் திரையில் தெரியும்; அந்தத் திரை சுமார் 3 நிமிடம் காத்திருக்கும்">The owner's reply appears on the finder's screen, which waits about 3 minutes</li><li data-ta="உரிமையாளரின் எண் கண்டவருக்குக் காட்டப்படாது">The owner's number is never shown to the finder</li></ul></div>
 </div>
 </div></section>
-<section class="whyS" id="why-stories"><div class="wrap">
-<div class="head"><h2 data-ta="ஏன் PingMe?">Why PingMe?</h2><p data-ta="ஒரு ஸ்கேன் எப்படி உங்கள் பிரச்சனையை தீர்க்கிறது என்று பாருங்கள்.">See how one scan solves everyday problems, without sharing your number.</p></div>
-<div class="wsBox">
-<div class="wsTabs"><button class="key" id="wsT0" type="button"><span data-ta="வாகனம்">Vehicle</span></button><button class="key" id="wsT1" type="button"><span data-ta="தொலைந்த பொருள்">Lost &amp; Found</span></button></div>
-<div class="wsImg" id="wsImgBox"><img id="wsImg" alt="PingMe story" width="640" height="360" src="/assets/pingme-stories/vehicle_01_blocked.png"></div>
-<div class="wsCap" id="wsCap"></div>
-<div class="wsBar"><i id="wsFill"></i></div>
-<div class="wsFoot"><button class="key" id="wsPause" type="button" aria-label="Pause">❚❚</button><a class="key key--wa key--sm" href="/order/" data-ta="PingMe கிட் வாங்க">Get your PingMe kit</a></div>
-</div></div></section>
+
+
+
+
+
+
+
+
+
 
 <section id="how"><div class="wrap">
 <div class="head"><h2 data-ta="PingMe எப்படி வேலை செய்கிறது">How PingMe works</h2><p data-ta="உங்கள் தனித்துவமான PingMe QR-ஐ இணைந்திருக்க விரும்பும் பொருட்களில் ஒட்டுங்கள். ஒரு ஸ்கேன் மூலம் கண்டவர் PingMe வழியாக உங்களுக்கு அலர்ட் அனுப்புவார்.">Put your unique PingMe QR on the things you want to keep connected. A scan helps the finder send you an alert through PingMe.</p></div>
@@ -447,26 +457,26 @@ if(p.kit)document.querySelectorAll("a[data-order]").forEach(function(a){a.href=a
 
 
 
-<script id="whyStoriesJs">
-(function(){
-var S=[["vehicle_01_blocked.webp", "vehicle", "My car is blocked! How do I reach the owner?", "அய்யய்யோ, என் காருக்கு முன்னாடி வேற வண்டி நிறுத்தியிருக்காங்க! இதோட owner-ஐ எப்படி கூப்பிடுறது?"], ["vehicle_02_qr_found.webp", "vehicle", "I spotted a PingMe QR sticker on the vehicle.", "அட, இந்த வண்டியில PingMe QR ஸ்டிக்கர் இருக்கே!"], ["vehicle_03_scan.webp", "vehicle", "I’ll scan it and send an alert with a photo and my location.", "இத ஸ்கேன் பண்ணி, போட்டோவும் நான் இருக்கிற இடத்தையும் அனுப்பிடுறேன்."], ["vehicle_04_alert_sent.webp", "vehicle", "The owner gets the alert and can reply privately.", "வண்டியோட owner-க்கு உடனே மெசேஜ் போயிடும். அவரும் நமக்குத் தனியா reply பண்ணலாம்."], ["vehicle_05_owner_moves.webp", "vehicle", "The owner replies and comes to move the vehicle. Problem solved!", "owner reply பண்ணிட்டாரு. வந்து வண்டியையும் எடுத்துட்டாரு. பிரச்சினை ஓவர்!"], ["bag_01_found.webp", "bag", "Someone has left a bag here. I should help find its owner.", "இந்தப் பை யாரோடதுன்னு தெரியலையே… owner கிட்ட சேர்க்கணுமே!"], ["bag_02_qr_tag.webp", "bag", "There’s a PingMe QR tag on the bag.", "அடடா, இந்தப் பையில PingMe QR tag இருக்கே!"], ["bag_03_scan.webp", "bag", "I’ll scan the QR and send a photo and location.", "QR-ஐ ஸ்கேன் பண்ணி, போட்டோவும் location-உம் அனுப்பிடுறேன்."], ["bag_04_alert_sent.webp", "bag", "The owner receives the alert and replies. No need to exchange phone numbers.", "owner-க்கு alert போயிடுச்சு; அவரும் reply பண்ணிட்டாரு. நம்பர் சொல்லவே வேண்டாம்!"], ["bag_05_returned.webp", "bag", "The owner arrives and gets the bag back safely.", "owner வந்துட்டாரு. பையும் பத்திரமா திரும்பக் கிடைச்சிடுச்சு!"]],idx=0,grp="vehicle",timer=null,paused=false,T=4200;
-function src(n){return (window.PM_STORY_SRC||function(x){return "/assets/pingme-stories/"+x.replace(".webp",".png")})(n)}
-function ta(){return document.documentElement.lang==="ta"}
-function list(){return S.filter(function(x){return x[1]===grp})}
-function show(){var l=list(),it=l[idx%l.length];var im=document.getElementById("wsImg");if(!im)return;im.src=src(it[0]);document.getElementById("wsCap").textContent=ta()?it[3]:it[2];
- var f=document.getElementById("wsFill");f.style.transition="none";f.style.width="0";void f.offsetWidth;if(!paused){f.style.transition="width "+T+"ms linear";f.style.width="100%"}
- var n=l[(idx+1)%l.length];(new Image()).src=src(n[0])}
-function next(){idx=(idx+1)%list().length;show()}
-function start(){clearInterval(timer);if(!paused)timer=setInterval(next,T)}
-function pick(g){grp=g;idx=0;document.getElementById("wsT0").setAttribute("aria-pressed",g==="vehicle");document.getElementById("wsT1").setAttribute("aria-pressed",g==="bag");document.getElementById("wsT0").className="key"+(g==="vehicle"?"":" key--paper");document.getElementById("wsT1").className="key"+(g==="bag"?"":" key--paper");show();start()}
-document.getElementById("wsT0").onclick=function(){pick("vehicle")};
-document.getElementById("wsT1").onclick=function(){pick("bag")};
-document.getElementById("wsImgBox").onclick=function(){next();start()};
-document.getElementById("wsPause").onclick=function(){paused=!paused;this.textContent=paused?"▶":"❚❚";this.setAttribute("aria-label",paused?"Play":"Pause");show();start()};
-try{new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
-pick("vehicle");
-})();
-</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script id="pmWelcomeVoice">
 /* Warm "Vanakkam! Welcome to PingMe" voice, once per visit (existing feature, unchanged). */
 (function(){
