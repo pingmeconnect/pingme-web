@@ -288,6 +288,21 @@ footer.site .links2{margin:16px 0}footer.site .links2 a{margin-right:18px;font-w
 #film form button{position:absolute;top:9px;right:9px;font-size:21px;padding:5px 13px}
 .acts #watch{background:#fff;color:#061a36}.acts{gap:10px}
 @media(max-width:560px){.acts>*{font-size:13px;padding:12px 10px}.acts{gap:6px}}
+</style><style>
+#compact{padding:24px 0;font:500 14px/1.5 system-ui;color:#bdcfe8}
+#compact .wrap,#compact nav,.footbrand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+#compact .wrap{justify-content:space-between}
+#compact nav{margin:0;justify-content:center}
+#compact .footbrand{flex-direction:column;align-items:start;font-size:13px}
+#compact small{width:100%;font-size:13px}
+#compact a,#compact summary{display:flex;align-items:center;min-height:42px;color:white;text-decoration:none;cursor:pointer;font:600 14px/1.5 system-ui;padding:0}
+#compact summary:after{content:'▾';margin-left:6px;color:#51baff}
+#compact details[open] summary:after{content:'▴'}
+#compact summary::-webkit-details-marker{display:none}
+#compact details{position:relative;border:0;margin:0;padding:0;background:none}
+#compact details div{position:absolute;bottom:100%;right:0;background:#102949;border:1px solid #385672;box-shadow:0 10px 28px #0004;border-radius:12px;padding:6px 16px;width:min(280px,85vw);z-index:10}
+#compact a:hover,#compact summary:hover{color:#62c8ff}
+@media(max-width:1100px){#compact .wrap,#compact .footbrand{justify-content:center;align-items:center;text-align:center}#compact nav{width:100%;gap:0 16px}#compact details{position:static}#compact nav{position:relative}#compact details div{right:50%;transform:translateX(50%);text-align:left}}
 </style></head>
 <body>
 <header class="top"><div class="wrap nav">
@@ -410,16 +425,13 @@ footer.site .links2{margin:16px 0}footer.site .links2 a{margin-right:18px;font-w
 
 <a data-order class="key waFloat" href="/order/" aria-label="Order Now"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span data-ta="இப்போதே ஆர்டர் செய்யுங்கள்">Order Now</span></a>
 
-<footer class="site"><div class="wrap">
-<div class="logoCard"><img src="/assets/ping-signal.svg" width="400" height="140" alt="PingMe" loading="lazy"></div>
-<p>PingMe is a product of Bharani Innovations</p>
-<p>Udyam Reg No: UDYAM-TN-02-0526971</p>
-<p>Customer Support &amp; Grievance Officer: Venkatraman</p>
-<p>Email: <a href="mailto:support@pingmeconnect.in">support@pingmeconnect.in</a> | WhatsApp: <a href="https://wa.me/919345138660" target="_blank" rel="noopener">+91 93451 38660</a></p>
-<p>Location: Chennai, Tamil Nadu, India</p>
-<p class="links2"><a href="/privacy-policy" data-ta="தனியுரிமைக் கொள்கை">Privacy Policy</a><a href="/terms-and-conditions" data-ta="விதிமுறைகள் &amp; நிபந்தனைகள்">Terms &amp; Conditions</a><a href="/refund-policy" data-ta="பணத்திருப்பம் &amp; ஷிப்பிங் கொள்கை">Refund &amp; Shipping Policy</a><a href="/legal/credits-policy.html" data-ta="கிரெடிட் &amp; ரீசார்ஜ் கொள்கை">Credits &amp; Recharge Policy</a><a href="/legal/shipping-policy.html" data-ta="ஷிப்பிங் &amp; டெலிவரி">Shipping &amp; Delivery</a><a href="/legal/genuine-use.html" data-ta="உண்மையான பயன்பாட்டு உறுதிமொழி">Genuine Use Declaration</a><a href="/legal/contact.html" data-ta="தொடர்பு &amp; குறை தீர்ப்பு">Contact &amp; Grievance</a><a href="/legal/disclaimer.html" data-ta="சேவை மறுப்பு அறிவிப்பு">Service Disclaimer</a></p>
-<p>© 2026 PingMe. All rights reserved.</p>
-</div></footer>
+<footer class="site" id="compact"><div class="wrap">
+<div class="footbrand"><img src="/assets/ping-night.svg" alt="PingMe" width="134" height="34"><span data-ta="ஒரு ஸ்கேன். உடனே தொடர்பு.">One Scan. Instant Connection.</span></div>
+<nav aria-label="Footer">
+<a href="/privacy-policy" data-ta="தனியுரிமைக் கொள்கை">Privacy Policy</a><a href="/terms-and-conditions" data-ta="விதிமுறைகள்">Terms</a><a href="/refund-policy" data-ta="பணத்திருப்பம் &amp; ஷிப்பிங் கொள்கை">Refund &amp; Shipping</a>
+<details name="foot"><summary data-ta="உதவி">Support</summary><div><a href="mailto:support@pingmeconnect.in">support@pingmeconnect.in</a><a href="https://wa.me/919345138660" target="_blank" rel="noopener" data-ta="WhatsApp உதவி">WhatsApp Support</a><a href="/legal/contact.html" data-ta="தொடர்பு &amp; குறை தீர்ப்பு">Contact &amp; Grievance</a></div></details>
+<details name="foot"><summary data-ta="மேலும்">More</summary><div><a href="/legal/credits-policy.html" data-ta="கிரெடிட் &amp; ரீசார்ஜ் கொள்கை">Credits &amp; Recharge Policy</a><a href="/legal/shipping-policy.html" data-ta="ஷிப்பிங் &amp; டெலிவரி">Shipping &amp; Delivery</a><a href="/legal/genuine-use.html" data-ta="உண்மையான பயன்பாட்டு உறுதிமொழி">Genuine Use Declaration</a><a href="/legal/disclaimer.html" data-ta="சேவை மறுப்பு அறிவிப்பு">Service Disclaimer</a></div></details>
+</nav><small>© 2026 Bharani Innovations</small></div></footer>
 
 <script>
 function renew(l){document.querySelectorAll('[data-price="renewal"]').forEach(function(e,i){
@@ -568,4 +580,4 @@ const box=q('kitImg')
 if(box&&!reduce.matches&&'IntersectionObserver' in window){
 const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){box.classList.add('showcase');io.disconnect()}},{threshold:.25});io.observe(box)}
 if(box){box.parentElement.onpointermove=e=>{if(reduce.matches||e.pointerType!=='mouse')return;let r=box.parentElement.getBoundingClientRect();box.style.transform='perspective(850px) rotateY('+((e.clientX-r.left)/r.width-.5)*24+'deg) rotateX('+(0.5-(e.clientY-r.top)/r.height)*16+'deg)'};box.parentElement.onpointerleave=()=>box.style.transform=''}
-})()</script></body></html>
+})()</script><script>document.addEventListener('click',e=>{for(const d of document.querySelectorAll('#compact details[open]'))if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('#compact details[open]')){d.open=false;d.querySelector('summary').focus()}})</script></body></html>
