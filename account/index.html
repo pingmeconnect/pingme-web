@@ -184,7 +184,7 @@ function friendlyDate(v){if(!v)return 'Not set';const d=new Date(v+'T00:00:00');
 function safeError(e,fallback){const m=(e&&e.message)||'';if(/No unlinked|not linked|matching this email/i.test(m))return 'This verified email does not match an existing PingMe customer account. Please contact PingMe support.';return fallback}
 async function buildBrandedQr(){
  brandedQrReady=false;showStatus('qrMessage','Preparing your branded QR…');
- const logo=new Image();logo.src='/assets/pingme-logo.png';
+ const logo=new Image();logo.src='/assets/ping-signal.svg';
  try{await new Promise((resolve,reject)=>{logo.onload=resolve;logo.onerror=reject});}
  catch(e){showStatus('qrMessage','Official PingMe logo could not be loaded. QR download and print are disabled.','warning');return}
  if(typeof QRCode==='undefined'){showStatus('qrMessage','QR generator did not load. Refresh and try again.','warning');return}

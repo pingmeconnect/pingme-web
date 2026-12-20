@@ -12,7 +12,7 @@
     var price = prices.kit ? "₹" + esc(prices.kit) : "";
     slot.innerHTML =
       '<div style="background:linear-gradient(135deg,#eaf1ff,#fff 55%,#f6e9ff);border:1px solid #c9d6ee;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;cursor:pointer" id="pmKitAd">' +
-      '<img src="/assets/pingme-starter-kit.png" alt="PingMe Smart Connect Kit" style="height:64px;width:auto;object-fit:contain">' +
+      '<img src="/assets/cinema-kit.webp" alt="PingMe Smart Connect Kit" style="height:64px;width:auto;object-fit:contain">' +
       '<div style="flex:1;text-align:left"><div style="font-weight:900;color:#0b1f44;font-size:14px">' + (ta() ? "உங்களுக்கான PingMe கிட் வாங்குங்கள்" : "Get your own PingMe kit") + '</div>' +
       '<div style="font-size:12px;color:#475569">' + (ta() ? "ஒரு QR. உடனடி இணைப்பு." : "One QR. Instant connection.") + (price ? " · <b>" + price + "</b>" : "") + '</div></div>' +
       '<span style="background:#1764df;color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px">' + (ta() ? "மேலும்" : "KNOW MORE") + '</span></div>';
