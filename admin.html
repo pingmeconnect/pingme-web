@@ -408,98 +408,69 @@ async function pmRenderQr(){
    <div class="field"><label>Select customer</label><select id="pmQrSelect">${customers.map(c=>`<option value="${safe(c.id)}" ${selected&&String(c.id)===String(selected.id)?'selected':''}>${safe(c.customer_id)} — ${safe(c.name)} (${safe(c.status)})</option>`).join('')}</select></div>
    <div class="notice" id="pmQrInfo">The QR opens the PingMe customer scan page.</div>
    <div style="text-align:center;padding:14px 8px">
-    <div style="background:#fff;border:1px solid #dbe5f5;border-radius:12px;padding:12px;max-width:300px;margin:auto">
-     <img src="${PM_PINGME_LOGO}" alt="PingMe logo" style="display:block;width:155px;max-width:70%;height:auto;object-fit:contain;margin:0 auto 8px">
-     <div id="pmQrCanvas" style="width:230px;height:230px;margin:auto;background:#fff;display:grid;place-items:center"><span style="color:#657493">Select a customer to generate QR</span></div>
-     <div style="font-weight:900;color:#123b88;margin-top:8px" id="pmQrCustomerCode">—</div>
-     <div style="font-size:11px;color:#123b88;font-weight:800;margin-top:4px">SCAN TO CONTACT OWNER</div>
-    </div>
-    <div class="footerhint" id="pmQrUrl" style="overflow-wrap:anywhere;margin-top:8px"></div>
-    <div class="btnrow" style="justify-content:center;margin-top:10px">
-     <button class="btn" id="pmQrOpenPage">Open scan page</button>
-     <button class="btn light" id="pmQrDownloadRaw">Download Branded QR PNG</button>
-    </div>
+    <div id="pmQrCanvas" style="width:min(100%,310px);margin:auto"></div>
+    <p id="pmQrUrl" class="footerhint" style="overflow-wrap:anywhere"></p>
+    <button id="pmQrOpenPage" class="btn light" disabled>Open scan page</button>
    </div>
   </div>
-  <div class="card">
-   <h2>Print artwork (PNG) – one size for everything</h2>
-   <p class="sub">One universal sticker, 50 × 50 mm, used on the car card, bike, luggage, tag and keychain. PingMe logo on top, QR 32 mm, clear words in English and Tamil. 600 DPI.</p>
-   <div class="qrrow"><b class="format">▦ Universal QR Sticker</b><span>50 × 50 mm</span><button class="btn small" data-pm-qr-format="universal">Download PNG</button></div>
-   <p class="footerhint">Print on matte-laminated vinyl. Keep a 1.5 mm cut margin. Do not shrink or crop – the QR size is what makes it scan from a distance.</p>
-   <p class="footerhint">Scan URL format: https://pingmeconnect.in/?t=CUSTOMER_ID. The page reads <b>t</b> and sends it to your Cloudflare Worker as <b>tag_code</b>.</p>
-  </div>
- </div>`;
- const select=document.getElementById('pmQrSelect');
- const generate=()=>{
-  const c=customers.find(x=>String(x.id)===String(select.value));
-  const box=document.getElementById('pmQrCanvas'),info=document.getElementById('pmQrInfo');
-  if(!c){box.innerHTML='<span>No customer selected</span>';return}
-  pmQrSelectedId=c.id;
-  const code=String(c.customer_id||'').trim();
-  if(!code){info.textContent='This customer has no Customer ID. QR cannot be generated.';box.innerHTML='';return}
-  const url='https://pingmeconnect.in/?t='+encodeURIComponent(code);
-  info.textContent='Customer ID is used as the Tag Code. Scan URL is ready.';
-  document.getElementById('pmQrCustomerCode').textContent=code;
-  document.getElementById('pmQrUrl').textContent=url;
-  box.innerHTML='';
-  if(typeof QRCode==='undefined'){box.textContent='QR library did not load. Check internet/CDN access and refresh.';return}
-  new QRCode(box,{text:url,width:210,height:210,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  document.getElementById('pmQrOpenPage').onclick=()=>window.open(url,'_blank','noopener');
-  document.getElementById('pmQrDownloadRaw').onclick=()=>pmQrDownloadRaw(url,code);
-  root.querySelectorAll('[data-pm-qr-format]').forEach(btn=>btn.onclick=()=>pmQrDownloadArtwork(url,code,c.name,btn.dataset.pmQrFormat));
- };
- select.onchange=generate;
- document.getElementById('pmQrRefresh').onclick=async()=>{await loadCustomers();pmRenderQr()};
- await generate();
+  <div class="card"><h2>Print this sticker</h2>
+   <p>50 × 50 mm · 600 dpi · 1181 × 1181 px</p>
+   <button class="btn" id="pmPrintFile" disabled>Download print PNG</button>
+   <p class="footerhint">Send the original PNG to your printer. Print at 50 × 50 mm on matte white vinyl. Keep the white space around the QR intact. Do not crop or stretch.</p>
+   <p class="footerhint">Check the customer ID in the filename. Scan a printed proof and confirm the correct link before printing a batch.</p>
+  </div></div>`;
+ const select=root.querySelector('#pmQrSelect'),box=root.querySelector('#pmQrCanvas'),info=root.querySelector('#pmQrInfo'),out=root.querySelector('#pmPrintFile'),open=root.querySelector('#pmQrOpenPage'),dest=root.querySelector('#pmQrUrl')
+ let serial=0
+ async function generate(){
+  const token=++serial
+  out.disabled=open.disabled=true;out.onclick=open.onclick=null;dest.textContent='';box.replaceChildren()
+  const person=customers.find(c=>String(c.id)===select.value)
+  const code=String(person?.customer_id||'').trim()
+  if(!code){info.textContent='Select a customer with an ID.';return}
+  pmQrSelectedId=person.id
+  const url='https://pingmeconnect.in/?t='+encodeURIComponent(code)
+  info.textContent='Preparing artwork…'
+  try{
+   const cv=await pmSticker(url)
+   if(token!==serial||!box.isConnected)return
+   cv.style.cssText='width:100%;height:auto;display:block;border:1px solid #cedbed'
+   box.append(cv);info.textContent='Print preview · '+code;dest.textContent=url
+   open.onclick=()=>window.open(url,'_blank','noopener')
+   out.onclick=()=>pmSaveSticker(cv,code);open.disabled=out.disabled=false
+  }catch(e){if(token===serial)info.textContent='Could not prepare the sticker. Refresh and try again.'}
+ }
+ select.onchange=generate
+ root.querySelector('#pmQrRefresh').onclick=async()=>{await loadCustomers();pmRenderQr()}
+ await generate()
 }
-
-function pmLoadBrandLogo(){
- return new Promise((resolve,reject)=>{const logo=new Image();logo.onload=()=>resolve(logo);logo.onerror=()=>reject(new Error('Official PingMe logo could not be loaded. Export has been blocked.'));logo.src=PM_PINGME_LOGO;});
+async function pmSticker(url){
+ const logo=new Image();logo.src='/assets/ping-night.svg'
+ await Promise.all([logo.decode(),document.fonts.load('700 47px "Noto Sans Tamil"','ஸ்கேன்')])
+ const holder=document.createElement('div'),qr=new QRCode(holder,{text:url,width:800,height:800,correctLevel:QRCode.CorrectLevel.M})
+ const model=qr._oQRCode,n=model.getModuleCount(),size=1181,step=Math.floor(850/(n+8)),x=Math.floor((size-n*step)/2),y=Math.floor((850-n*step)/2)
+ if(step<4)throw Error('QR too dense')
+ const cv=document.createElement('canvas');cv.width=cv.height=size
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,size,size);g.fillStyle='#000'
+ for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(model.isDark(r,col))g.fillRect(x+col*step,y+r*step,step,step)
+ g.fillStyle='#061a3c';g.fillRect(0,850,size,331)
+ g.drawImage(logo,312,868,556,139)
+ g.textAlign='center';g.fillStyle='white';g.font='bold 52px Arial';g.fillText('SCAN TO CONTACT OWNER',590,1060,1070)
+ g.font='700 46px "Noto Sans Tamil","Nirmala UI",sans-serif';g.fillText('உரிமையாளரைத் தொடர்பு கொள்ள ஸ்கேன் செய்யுங்கள்',590,1128,1060)
+ return cv
 }
-function pmDrawLogoAbove(ctx,cx,top,maxW,maxH,logo){
- // Logo sits ABOVE the QR (never on it) so scanning is never disturbed.
- const r=logo.width/logo.height;let w=maxW,h=w/r;if(h>maxH){h=maxH;w=h*r;}
- ctx.drawImage(logo,cx-w/2,top+(maxH-h)/2,w,h);
+function pmSaveSticker(cv,code){
+ // PNG pHYs uses pixels per metre. Remove any default 96 dpi chunk.
+ const bytes=Uint8Array.from(atob(cv.toDataURL().split(',')[1]),x=>x.charCodeAt(0)),v=new DataView(bytes.buffer)
+ const chunk=new Uint8Array(21),d=new DataView(chunk.buffer)
+ d.setUint32(0,9);chunk.set([112,72,89,115],4);d.setUint32(8,23622);d.setUint32(12,23622);chunk[16]=1
+ let crc=-1
+ for(const b of chunk.subarray(4,17)){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ d.setUint32(17,~crc)
+ const parts=[bytes.slice(0,33),chunk]
+ for(let i=33;i<bytes.length;){let next=i+12+v.getUint32(i);if(v.getUint32(i+4)!==0x70485973)parts.push(bytes.slice(i,next));i=next}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'image/png'}));a.download='PingMe_'+code+'_50mm_600dpi.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-function pmDrawLogoInQr(ctx,qrX,qrY,qrSize,logo){ return; /* retired: logo no longer drawn on the QR */
- // Keep a clear white quiet zone behind the official logo at the QR centre.
- const box=qrSize*.235,pad=box*.13,x=qrX+(qrSize-box)/2,y=qrY+(qrSize-box)/2;
- ctx.save();ctx.fillStyle='#fff';ctx.fillRect(x-pad,y-pad,box+pad*2,box+pad*2);
- const ratio=logo.width/logo.height;let w=box,h=w/ratio;if(h>box){h=box;w=h*ratio;}
- ctx.drawImage(logo,x+(box-w)/2,y+(box-h)/2,w,h);ctx.restore();
-}
-async function pmQrDownloadRaw(url,code){
- if(typeof QRCode==='undefined'){toast('QR generator is unavailable. Refresh and try again.');return;}
- let logo;try{logo=await pmLoadBrandLogo()}catch(e){toast(e.message);return;}
- const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;background:#fff';document.body.appendChild(host);
- try{
-  new QRCode(host,{text:url,width:1200,height:1200,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  await new Promise(r=>setTimeout(r,350));const q=host.querySelector('canvas');if(!q)throw new Error('QR image is not ready.');
-  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1480;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1200,1480);pmDrawLogoAbove(ctx,600,40,620,200,logo);ctx.drawImage(q,190,350,820,820);ctx.fillStyle='#102b62';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='800 54px Arial';ctx.fillText('SCAN TO CONNECT',600,1425);
-  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=`PingMe_QR_${code}.png`;a.click();toast('PingMe QR PNG downloaded (logo on top).');
- }catch(e){toast('QR export blocked: '+e.message)}finally{host.remove()}
-}
-async function pmQrDownloadArtwork(url,code,name,format){
- // ONE universal sticker: 50 x 50 mm @ 600 DPI. Logo on top, bold QR in a navy frame, plain-language call to action.
- if(typeof QRCode==='undefined'){toast('QR generator is unavailable. Refresh the page and try again.');return;}
- let logo;try{logo=await pmLoadBrandLogo()}catch(e){toast(e.message);return;}
- const MM=50,DPI=600,px=Math.round(MM*DPI/25.4),host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:1400px;height:1400px;background:#fff';document.body.appendChild(host);
- try{
-  new QRCode(host,{text:url,width:1200,height:1200,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-  await new Promise(r=>setTimeout(r,350));const q=host.querySelector('canvas');if(!q)throw new Error('QR canvas was not created.');
-  const u=px/MM,cv=document.createElement('canvas');cv.width=px;cv.height=px;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,px,px);
-  // navy frame
-  c.strokeStyle='#0b1f44';c.lineWidth=0.7*u;const m=0.9*u;c.beginPath();c.roundRect(m,m,px-2*m,px-2*m,2.2*u);c.stroke();
-  // logo on top
-  pmDrawLogoAbove(c,px/2,2*u,24*u,5.4*u,logo);
-  // QR 26 mm with a 3.4 mm clear white quiet zone (needed by phone cameras)
-  const qs=26*u,qx=(px-qs)/2,qy=11.2*u;c.fillStyle='#fff';c.fillRect(qx-3.4*u,qy-3.4*u,qs+6.8*u,qs+6.8*u);c.imageSmoothingEnabled=false;c.drawImage(q,qx,qy,qs,qs);
-  // words
-  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#0b1f44';c.font='900 '+(3.1*u)+'px Arial';c.fillText('SCAN TO CONTACT OWNER',px/2,43.6*u,43*u);
-  c.fillStyle='#1764df';c.font='700 '+(2.2*u)+'px "Noto Sans Tamil","Latin Modern Sans",Arial';c.fillText('உரிமையாளரைத் தொடர்பு கொள்ள ஸ்கேன் செய்யுங்கள்',px/2,46.9*u,43*u);
-  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`PingMe_${code}_universal_50x50mm_600dpi.png`;a.click();toast('Universal sticker PNG downloaded (50 x 50 mm).');
- }catch(e){toast('Artwork export blocked: '+e.message)}finally{host.remove()}
-}
+async function pmQrDownloadArtwork(url,code){pmSaveSticker(await pmSticker(url),code)}
 async function pmRenderCommunication(){
  const el=document.getElementById('page-communication');
  const templates=[

@@ -2,7 +2,7 @@
 const d=document.querySelector('#film'),c=d.querySelector('canvas'),ctx=c.getContext('2d'),btn=d.querySelector('#pauseFilm'),seek=d.querySelector('input')
 let time=0,playing=false,ta=false,start=0,frame,images=[],pending
 const phrase=(en,t)=>ta?t:en
-const load=()=>pending??=Promise.all(['cinema-car.webp','cinema-keys.webp','cinema-bag.webp','cinema-kit.webp','ping-night.svg'].map(async(n,i)=>{const im=new Image();im.src='/assets/'+n;await im.decode();images[i]=im}))
+const load=()=>pending??=Promise.all(['scene-car.svg','scene-keys.svg','scene-bag.svg','scene-kit.svg','ping-night.svg'].map(async(n,i)=>{const im=new Image();im.src='/assets/'+n;await im.decode();images[i]=im}))
 function box(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function line(s,y,size,color='#fff',weight=750,x=360,max=640){ctx.fillStyle=color;ctx.font=weight+' '+size+'px "Segoe UI","Nirmala UI",sans-serif';ctx.textAlign='center';ctx.fillText(s,x,y,max)}
 function draw(t){

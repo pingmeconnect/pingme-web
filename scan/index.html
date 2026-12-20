@@ -238,7 +238,7 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
     <main id="screen1" class="flex-1 flex flex-col justify-between p-4 space-y-3">
       <!-- Official PingMe welcome mascot artwork -->
       <div class="hero-composition pingme-full-hero">
-        <img class="hero-banner-image" src="/assets/cinema-car.webp" alt=""><strong id="shotTitle"></strong>
+        <img class="hero-banner-image" src="/assets/scene-car.svg" alt=""><strong id="shotTitle"></strong>
       </div>
 
       <!-- Category cards are self-explanatory; no extra heading -->
@@ -386,7 +386,7 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
       <div class="w-full max-w-sm rounded-3xl bg-white border-2 border-cyan-300 p-5 text-slate-900 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto">
         <div class="flex justify-between items-center"><h3 class="font-black text-indigo-900 text-xl" data-i18n="productTitle">PINGME SMART CONNECT KIT</h3><button onclick="closeBuyModal()" class="text-slate-700 text-2xl font-black" aria-label="Close">×</button></div>
         <div class="rounded-2xl bg-gradient-to-br from-blue-100 via-white to-fuchsia-100 p-4 text-center">
-          <img src="/assets/cinema-kit.webp" alt="PingMe Smart Connect Kit" class="h-14 mx-auto object-contain mb-2">
+          <img src="/assets/scene-kit.svg" alt="PingMe Smart Connect Kit" class="h-14 mx-auto object-contain mb-2">
           <div id="buyPrice" class="text-3xl font-black text-indigo-900"></div>
           <div id="buyPriceNote" class="text-sm font-bold text-emerald-700" data-i18n="kitPriceNote">One-time kit price</div>
         </div>
@@ -629,7 +629,7 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
     function updateScene(){
  const hero=document.querySelector('.hero-banner-image'), title=document.getElementById('shotTitle')
  if(!hero||!title)return
- const src='/assets/cinema-'+({vehicle:'car',lost:'keys',other:'bag'}[currentCategory]||'car')+'.webp'
+ const src='/assets/scene-'+({vehicle:'car',lost:'keys',other:'bag'}[currentCategory]||'car')+'.svg'
  if(hero.getAttribute('src')!==src)hero.src=src
  title.textContent=currentLang==='ta'?'உரிமையாளருக்குத் தகவல் அனுப்பவும்':'Contact the owner'
 }
@@ -673,10 +673,10 @@ function toggleLanguage() {
 
     // Story slides are display-only. They never call sendAlert() or modify a real session.
     function pmSceneArt(n){
- if(n.includes('_buy'))return '/assets/cinema-kit.webp'
- if(n.startsWith('vehicle_0')&&+[...n][9]>1&&+[...n][9]<5)return '/assets/cinema-car.webp'
- if(n.startsWith('bag_0')&&+[...n][5]<5)return '/assets/cinema-bag.webp'
- if(n.startsWith('pet_0')&&+[...n][5]<4)return '/assets/cinema-keys.webp'
+ if(n.includes('_buy'))return '/assets/scene-kit.svg'
+ if(n.startsWith('vehicle_0')&&+[...n][9]>1&&+[...n][9]<5)return '/assets/scene-car.svg'
+ if(n.startsWith('bag_0')&&+[...n][5]<5)return '/assets/scene-bag.svg'
+ if(n.startsWith('pet_0')&&+[...n][5]<4)return '/assets/scene-keys.svg'
  return '/assets/pingme-stories/'+n
 }
 const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! How do I reach the owner?","அய்யய்யோ, என் காருக்கு முன்னாடி வேற வண்டி நிறுத்தியிருக்காங்க! இதோட owner-ஐ எப்படி கூப்பிடுறது?"],["vehicle_02_qr_found.png","vehicle","I spotted a PingMe QR sticker on the vehicle.","அட, இந்த வண்டியில PingMe QR ஸ்டிக்கர் இருக்கே!"],["vehicle_03_scan.png","vehicle","I’ll scan it and send an alert with a photo and my location.","இத ஸ்கேன் பண்ணி, போட்டோவும் நான் இருக்கிற இடத்தையும் அனுப்பிடுறேன்."],["vehicle_04_alert_sent.png","vehicle","The owner gets the alert and can reply privately.","வண்டியோட owner-க்கு உடனே மெசேஜ் போயிடும். அவரும் நமக்குத் தனியா reply பண்ணலாம்."],["vehicle_05_owner_moves.png","vehicle","The owner replies and comes to move the vehicle. Problem solved!","owner reply பண்ணிட்டாரு. வந்து வண்டியையும் எடுத்துட்டாரு. பிரச்சினை ஓவர்!"],["vehicle_06_buy.png","vehicle","I want this! How can I get it? — Just click BUY!","எனக்கும் இந்த PingMe வேணும்! எப்படி வாங்குறது? — BUY-ஐ தட்டுங்க!"],["bag_01_found.png","bag","Someone has left a bag here. I should help find its owner.","இந்தப் பை யாரோடதுன்னு தெரியலையே… owner கிட்ட சேர்க்கணுமே!"],["bag_02_qr_tag.png","bag","There’s a PingMe QR tag on the bag.","அடடா, இந்தப் பையில PingMe QR tag இருக்கே!"],["bag_03_scan.png","bag","I’ll scan the QR and send a photo and location.","QR-ஐ ஸ்கேன் பண்ணி, போட்டோவும் location-உம் அனுப்பிடுறேன்."],["bag_04_alert_sent.png","bag","The owner receives the alert and replies. No need to exchange phone numbers.","owner-க்கு alert போயிடுச்சு; அவரும் reply பண்ணிட்டாரு. நம்பர் சொல்லவே வேண்டாம்!"],["bag_05_returned.png","bag","The owner arrives and gets the bag back safely.","owner வந்துட்டாரு. பையும் பத்திரமா திரும்பக் கிடைச்சிடுச்சு!"],["bag_06_buy.png","bag","I want this! How can I get it? — Just click BUY!","எனக்கும் இப்படியொரு tag வேணும்! — BUY-ஐ தட்டுங்க!"]];
@@ -1247,7 +1247,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
 
 
 <script src="/scan/pingme-lively.js?v=signal2" defer></script>
-<script src="/scan/pm-ads.js?v=signal" defer></script>
+<script src="/scan/pm-ads.js?v=signal4" defer></script>
 <script id="pmWelcomeVoice">
 /* Warm "Vanakkam! Welcome to PingMe" voice, once per visit. Browsers allow sound only after a first tap/click, so it plays on the first touch (or at once where the browser allows it).
    To use a real recorded voice, upload /assets/welcome-en.mp3 and /assets/welcome-ta.mp3 - they are used automatically; otherwise the phone's en-IN / ta-IN voice speaks. */

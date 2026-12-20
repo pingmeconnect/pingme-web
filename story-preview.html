@@ -21,10 +21,10 @@ const scenes=[["vehicle_01_blocked.png", "vehicle", "My car is blocked! How do I
 let i=0,lang='en',remaining=180;
 const img=document.getElementById('sceneImg'),cap=document.getElementById('caption'),bar=document.getElementById('bar');
 function pmSceneArt(n){
- if(n.includes('_buy'))return '/assets/cinema-kit.webp'
- if(n.startsWith('vehicle_0')&&+[...n][9]>1&&+[...n][9]<5)return '/assets/cinema-car.webp'
- if(n.startsWith('bag_0')&&+[...n][5]<5)return '/assets/cinema-bag.webp'
- if(n.startsWith('pet_0')&&+[...n][5]<4)return '/assets/cinema-keys.webp'
+ if(n.includes('_buy'))return '/assets/scene-kit.svg'
+ if(n.startsWith('vehicle_0')&&+[...n][9]>1&&+[...n][9]<5)return '/assets/scene-car.svg'
+ if(n.startsWith('bag_0')&&+[...n][5]<5)return '/assets/scene-bag.svg'
+ if(n.startsWith('pet_0')&&+[...n][5]<4)return '/assets/scene-keys.svg'
  return '/assets/pingme-stories/'+n
 }
 function render(){const s=scenes[i];img.src=pmSceneArt(s[0]);cap.textContent=lang==='ta'?s[3]:s[2];bar.style.width=((i+1)/scenes.length*100)+'%';document.getElementById('next').textContent=i===scenes.length-1?(lang==='ta'?'மீண்டும் தொடங்கு ↻':'RESTART ↻'):(lang==='ta'?'அடுத்து →':'NEXT →');document.getElementById('prev').textContent=lang==='ta'?'← பின் செல்ல':'← BACK';document.getElementById('why').textContent=lang==='ta'?'ஏன் PINGME?':'WHY PINGME?';document.getElementById('waitText').textContent=lang==='ta'?'பதிலுக்காக காத்திருக்கிறது...':'Waiting for reply...';}
