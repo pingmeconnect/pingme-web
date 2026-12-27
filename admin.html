@@ -1206,6 +1206,53 @@ openCustomer=function(id){
 </script>
 <script>
 var PM_PRICE_KEYS=['kit','included_credits','renewal','recharge1_credits','recharge1_price','recharge2_credits','recharge2_price','portal_low_credits','portal_expiry_days'];
+async function pmLaunchEditor(){
+ const anchor=Array.from(document.querySelectorAll('#pp_kit')).find(el=>el.getClientRects().length);
+ if(!anchor)return;
+ document.getElementById('launchEditor')?.remove();
+ const panel=document.createElement('details');
+ panel.id='launchEditor';
+ anchor.closest('.field').before(panel);
+ const {data,error}=await db.from('pm_catalog').select('*').order('sort');
+ if(error||!data?.length)return panel.remove();
+ panel.innerHTML='<summary>2027 catalog · Master Admin</summary><p>Confirm costs before enabling sales. Shipping is per unit. Leave blank for pickup only.</p>';
+ const campaign=await db.from('pm_campaign').select('*').eq('id',1).single();
+ function editor(table,row,keys){
+   const form=document.createElement('div'),title=document.createElement('h4');
+   title.textContent=row.sku||'Pickup campaign · dates with UTC offset';
+   form.append(title);
+   const inputs={};
+   for(const key of keys){
+     const label=document.createElement('label'),input=document.createElement('input');
+     label.className='field'; label.textContent=key.replaceAll('_',' ');
+     input.type=typeof row[key]==='boolean'?'checkbox':typeof row[key]==='number'||['shipping','offer'].includes(key)?'number':'text';
+     if(input.type==='checkbox')input.checked=row[key];
+     else input.value=key==='parts'?JSON.stringify(row[key]):row[key]??'';
+     label.append(input);form.append(label);inputs[key]=input;
+   }
+   const save=document.createElement('button');save.type='button';save.className='btn';save.textContent='Save '+title.textContent;
+   save.onclick=async()=>{
+     save.disabled=true;
+     try{
+       const patch={};
+       for(const [key,input] of Object.entries(inputs)){
+         const value=input.type==='checkbox'?input.checked:key==='parts'?JSON.parse(input.value):input.type==='number'?input.value===''?null:input.valueAsNumber:input.value.trim();
+         if(value!==row[key]&&JSON.stringify(value)!==JSON.stringify(row[key]))patch[key]=value;
+       }
+       if(!Object.keys(patch).length)return;
+       let query=db.from(table).update(patch).eq(row.sku?'sku':'id',row.sku||1);
+       if('stock' in patch)query=query.eq('stock',row.stock);
+       const result=await query.select().single();
+       if(result.error||!result.data)throw Error();
+       Object.assign(row,result.data);toast('Saved');
+     }catch{toast('Could not save. Reload and check values and permissions.')}
+     finally{save.disabled=false}
+   };
+   form.append(save);panel.append(form);
+ }
+ if(campaign.data)editor('pm_campaign',campaign.data,['enabled','starts','ends','cap']);
+ for(const row of data)editor('pm_catalog',row,['sku','title','tamil','price','offer','shipping','pickup','credits','months','stock','sort','parts','image','approved','active']);
+}
 async function pmLoadPrices(){try{var r=await db.from('pingme_prices').select('key,value');if(r.error||!r.data)return;var m={};r.data.forEach(function(x){m[x.key]=x.value});window.pmPrices=m;
 PM_PRICE_KEYS.forEach(function(k){var i=document.getElementById('pp_'+k);if(i)i.value=m[k]||''});
 document.querySelectorAll('[data-pp]').forEach(function(e){var v=m[e.getAttribute('data-pp')];if(v)e.textContent=(e.getAttribute('data-pre')||'')+v+(e.getAttribute('data-post')||'')})}catch(e){}}
@@ -1281,7 +1328,7 @@ pmRenderSettings=async function(){
  '<div class="card"><h2>3. Reminder limits</h2><p class="footerhint">Used by the Reminders tab in Messages.</p><div class="field"><label>Remind when credits are this low or less</label><input id="pmLowT" type="number" min="0" value="'+safe(pmSet('low_credit_threshold'))+'"></div><div class="field"><label>Remind this many days before the plan ends</label><input id="pmExpD" type="number" min="0" value="'+safe(pmSet('expiry_reminder_days'))+'"></div><button class="btn" id="pmLimSave">Save limits</button></div>'+
  '<div class="card"><h2>4. Reminders customers see in their account</h2><p class="footerhint">When a customer signs in, a reminder shows at the top. Leave empty to use the standard (10 credits, 7 days).</p><div class="field"><label>Remind customer when credits are this low or less</label><input id="pp_portal_low_credits" type="number" min="0" placeholder="10"></div><div class="field"><label>Remind customer this many days before the plan ends</label><input id="pp_portal_expiry_days" type="number" min="0" placeholder="7"></div><button class="btn" onclick="pmSavePrices()">Save</button></div>';
  document.getElementById('pmLimSave').onclick=async function(){var rows=[{setting_key:'low_credit_threshold',setting_value:String(document.getElementById('pmLowT').value||'50'),updated_at:new Date().toISOString()},{setting_key:'expiry_reminder_days',setting_value:String(document.getElementById('pmExpD').value||'30'),updated_at:new Date().toISOString()}];var r=await db.from('app_settings').upsert(rows,{onConflict:'setting_key'});if(r.error){toast('Could not save: '+r.error.message);return}await pmLoadSettings();toast('Saved.')};
- pmLoadPrices();pmPayLoad();
+ pmLoadPrices();pmPayLoad();pmLaunchEditor();
 };
 /* ===== Simple menu: daily items first, rarely used items folded away ===== */
 (function(){var nav=document.querySelector('.sidebar nav')||document.getElementById('sideNav');if(!nav){var b=document.querySelector('button[data-page="dashboard"]');nav=b&&b.parentElement}if(!nav)return;
@@ -1468,6 +1515,7 @@ function card(o){
  var opts=ST.map(function(s){return'<option value="'+s[0]+'"'+(o.status===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('');
  return '<details class="card" data-ko="'+o.id+'" style="margin:10px 0;padding:12px"'+(o.status==='new'?' open':'')+'><summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>'+safe(o.order_no)+'</b><span style="background:'+COL[o.status]+';color:#fff;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">'+safe(o.status.toUpperCase())+'</span><span>'+safe(o.name)+'</span><span class="footerhint">'+safe(o.mobile)+' · '+(o.amount?'₹'+o.amount:'-')+' · '+fmtD(o.created_at)+'</span></summary>'
  +'<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px;font-size:13px">'
+ +(o.launch_order?'<div style="grid-column:1/-1"><b>'+safe(o.launch_order.method)+'</b> · '+safe(o.launch_order.lines.map(x=>x.qty+' × '+x.name+' ('+x.sku+')').join(', '))+'</div>':'')
  +'<div><b>WhatsApp</b><br>'+safe(o.mobile)+'</div><div><b>Email</b><br>'+safe(o.email)+'</div>'
  +'<div style="grid-column:1/-1"><b>Address</b><br>'+safe(o.address)+', '+safe(o.city)+', '+safe(o.state)+' - '+safe(o.pincode)+'</div>'
  +'<div><b>Transaction ID (UTR)</b><br>'+safe(o.txn_id)+'</div><div><button class="btn light small" data-act="proof">View payment screenshot</button></div></div>'

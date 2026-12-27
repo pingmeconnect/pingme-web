@@ -265,6 +265,13 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
       <!-- Message choices are self-explanatory; no extra heading -->
       <div class="message-block">
         <div id="reasonsContainer" class="space-y-2"></div>
+<aside id="emergencyHelp" hidden style="padding:14px;background:#fff4ed;color:#842314;border-radius:16px;margin-top:10px" aria-live="polite">
+<strong id="emergencyNote"></strong>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-weight:800">
+<a href="tel:112" style="background:#a32017;color:white;border-radius:12px;padding:12px;box-shadow:0 3px #681407" id="call112"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=hospital+near+me" target="_blank" rel="noopener noreferrer" id="hospital"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=police+station+near+me" target="_blank" rel="noopener noreferrer" id="police"></a>
+</div></aside>
       </div>
 
       <!-- Custom Note & Attachments -->
@@ -534,7 +541,11 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
           vehicle: [
             {icon:"🚗",text:"Blocking my way"},
             {icon:"💡",text:"Alarm / Lights ON"},
-            {icon:"🅿️",text:"Parking issue"}
+            {icon:"🅿️",text:"Parking issue"},
+            {"icon":"🚛","text":"Vehicle being towed"},
+            {"icon":"🚪","text":"Door or window left open"},
+            {"icon":"⚠️","text":"Scratch or damage"},
+            {"icon":"🚑","text":"Accident / emergency","emergency":true}
           ],
           lost: [
             {icon:"🔑",text:"I found your keys."},
@@ -553,7 +564,11 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
           vehicle: [
             {icon:"🚗",text:"என் வழியை மறைக்கிறது"},
             {icon:"💡",text:"அலாரம் / விளக்குகள் எரிகின்றன"},
-            {icon:"🅿️",text:"பார்க்கிங் பிரச்சினை"}
+            {icon:"🅿️",text:"பார்க்கிங் பிரச்சினை"},
+            {"icon":"🚛","text":"வாகனம் இழுத்துச் செல்லப்படுகிறது"},
+            {"icon":"🚪","text":"கதவு அல்லது ஜன்னல் திறந்துள்ளது"},
+            {"icon":"⚠️","text":"கீறல் அல்லது சேதம்"},
+            {"icon":"🚑","text":"விபத்து / அவசரம்","emergency":true}
           ],
           lost: [
             {icon:"🔑",text:"உங்கள் சாவி கிடைத்துள்ளது."},
@@ -602,6 +617,14 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
 
     function renderTemplates() {
       const list = i18n[currentLang].templates[currentCategory];
+      const help = document.getElementById('emergencyHelp');
+      help.hidden = !list.some(item => item.emergency && selectedReason === item.text);
+      if (!help.hidden) {
+        const labels = currentLang === 'ta'
+          ? ['ஆபத்து என்றால் 112 அழைக்கவும். கீழே செய்தி அனுப்பினால் உரிமையாளருக்குத் தகவல் செல்லும். அவசர சேவை தானாக அழைக்கப்படாது. படம், இடம் விருப்பத்திற்குட்பட்டவை.', '112 அழைக்க', 'மருத்துவமனை ↗', 'காவல் நிலையம் ↗']
+          : ['In danger? Call 112. Send below to alert the owner. This does not dispatch emergency services. Photo and location are optional.', 'Call 112', 'Hospital ↗', 'Police ↗'];
+        ['emergencyNote','call112','hospital','police'].forEach((id,i)=>document.getElementById(id).textContent=labels[i]);
+      }
       document.getElementById("reasonsContainer").innerHTML = list.map((item, index) => `
         <button type="button" data-template-index="${index}" onclick="toggleTemplate(${index})"
           class="tpl-pill ${selectedReason === item.text ? "active" : ""} w-full text-left p-3 flex items-center justify-between gap-2 font-extrabold text-base">

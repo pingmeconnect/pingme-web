@@ -44,7 +44,7 @@ a.link{color:var(--blue);font-weight:700}
 <div id="err" class="err hide"></div>
 
 <!-- STEP 1 -->
-<section id="p1">
+<section id="p1"><div id="catalog"></div>
 <div style="display:flex;gap:14px;align-items:center;background:#f1efff;padding:12px;border-radius:16px;margin:12px 0"><img src="/assets/scene-kit.svg" alt="Sample illustration" width="90" style="max-width:24%"><div><b id="kitSum">Starter Kit · ₹599</b><div id="kitDesc" style="font-size:14px"></div><a href="/refund-policy/">Shipping &amp; returns</a> · <a href="/legal/contact.html">Support</a></div></div>
 <script>
 function kitInfo(p={}){
@@ -87,7 +87,7 @@ fetch('https://pingme-api.pingmeconnect.workers.dev/api/prices').then(r=>r.json(
 <section id="p3" class="hide">
 <h2>Step 3 · Pay <span class="ta">கட்டணம் செலுத்தவும்</span></h2>
 <div class="card" style="text-align:center">
-<div class="ta">PingMe Kit · 1-year service + 360 alerts included · free delivery</div><div class="price" id="amt">₹…</div>
+<div id="paymentSummary" class="ta">PingMe Kit · 1-year service + 360 alerts included · free delivery</div><div class="price" id="amt">₹…</div>
 <div id="payBox"><div class="note">Loading payment details…</div></div>
 </div>
 <div class="note"><b>Do not close this page.</b> After paying, come back here and tap the button below. You will enter the transaction ID and upload your payment screenshot.</div>
@@ -147,6 +147,8 @@ $("to2").onclick=function(){var d=collect(),m;
  if(m){err(m);return}
  D=d;try{sessionStorage.setItem("pmOrderForm",JSON.stringify(d))}catch(e){}
  $("review").innerHTML=[["Name",d.name],["WhatsApp","+91 "+d.mobile],["Email",d.email],["Address",d.address],["City",d.city],["State",d.state],["Pincode",d.pincode]].map(function(r){return"<b>"+r[0]+"</b><span>"+esc(r[1])+"</span>"}).join("");
+
+ if(launchQuote)$("review").insertAdjacentHTML("beforeend","<b>Order / ஆர்டர்</b><span>"+esc($("total").textContent)+"</span>");
  show(2)};
 $("back1").onclick=function(){show(1)};
 $("to3").onclick=function(){show(3);loadPay()};
@@ -156,7 +158,8 @@ $("back3").onclick=function(){show(3)};
 function loadPay(){
  if(options.length){return}
  Promise.all([fetch(API+"prices").then(function(r){return r.json()}).catch(function(){return{}}),fetch(API+"payment-options").then(function(r){return r.json()}).catch(function(){return[]})]).then(function(a){
-  price=Number(a[0].kit)||0;options=a[1]||[];$("amt").textContent=price?"₹"+price:"₹ (to be confirmed)";
+  $("paymentSummary").textContent=launchQuote?$("total").textContent:"PingMe Kit · 1-year service + 360 alerts included · free delivery";
+  price=launchQuote?launchQuote.total:Number(a[0].kit)||0;options=a[1]||[];$("amt").textContent=price?"₹"+price:"₹ (to be confirmed)";
   var box=$("payBox");box.innerHTML="";
   if(!options.length){box.innerHTML='<div class="err">Payment details are not set up yet. Please message us on WhatsApp.</div>';return}
   options.forEach(function(x){var w=document.createElement("div");w.style.cssText="margin-top:14px;border-top:1px dashed #dbe5f5;padding-top:12px";
@@ -181,12 +184,55 @@ $("submit").onclick=function(){if(submitting)return;var txn=$("txn").value.repla
  if(!/^[A-Z0-9]{10,30}$/.test(txn)){err("Enter the transaction ID (UTR) from your payment app. It is usually 12 digits.");return}
  if(!proofData){err("Please attach your payment screenshot.");return}
  submitting=true;var b=$("submit");b.disabled=true;b.textContent="Submitting…";
- var body=Object.assign({},D,{txn_id:txn,proof_image:proofData,consent:true,consent_updates:true,website:$("website").value});
+ var body=Object.assign({},D,launchQuote?{launch_order:launchQuote}:{},{txn_id:txn,proof_image:proofData,consent:true,consent_updates:true,website:$("website").value});
  fetch(API+"order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
   submitting=false;b.disabled=false;b.textContent="Final submit order ✔";
   if(!x.ok){err(x.j.error||"Could not submit. Please try again.");return}
   try{sessionStorage.removeItem("pmOrderForm")}catch(e){}
   $("ono").textContent=x.j.order_no;show(5)}).catch(function(){submitting=false;b.disabled=false;b.textContent="Final submit order ✔";err("No internet connection. Please try again.")})};
+// Progressive enhancement. Keep the original kit as the default.
+let launchQuote = null;
+(async function(){
+ const host = $('catalog');
+ const items = await fetch(API+'catalog').then(r=>r.ok?r.json():[]).catch(()=>[]);
+ if(!Array.isArray(items)||!items.some(p=>!p.addon)) return;
+ const names={bike:'Bike / பைக்',car:'Car / கார்',small:'Small / சிறியது',keychain:'Keychain / சாவிக்கொத்து',luggage:'Luggage / பயணப்பை'};
+ function row(p){
+   const parts=Object.entries(p.parts).map(([k,n])=>n+' × '+(names[k]||k)).join(' · ');
+   return '<label class="choice"><input style="width:22px" type="'+(p.addon?'checkbox':'radio')+'" name="'+(p.addon?'extra':'package')+'" value="'+esc(p.sku)+'"><span>'+esc(p.title)+' · '+esc(p.tamil)+' · ₹'+p.price+'<small style="display:block">'+esc(parts)+(p.addon?'':' · '+p.credits+' alerts / எச்சரிக்கைகள் · '+p.months+' months / மாதங்கள்')+'</small></span></label>'+
+   '<input aria-label="'+esc(p.title)+' quantity / எண்ணிக்கை" type="number" min="1" max="99" value="1" disabled>';
+ }
+ host.innerHTML='<style>#catalog .choice{display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px;border:1px solid #d6d5ef;border-radius:14px;box-shadow:0 3px #e5e4fa}#catalog .choice:has(:checked){background:#f1efff;border-color:#6150bf;box-shadow:inset 0 2px #ded9ff}#catalog input[type=number]{width:84px;margin:8px}#catalog input:disabled{display:none}</style>'+
+ '<h2>Choose a kit · தொகுப்பைத் தேர்வு செய்யவும்</h2><label class="choice"><input type="radio" name="package" checked value="" style="width:22px">Starter Kit · ஸ்டார்டர் கிட்</label>'+
+ items.filter(p=>!p.addon).map(row).join('')+
+ '<div id="extras" hidden><h3>Optional · விருப்பப் பொருட்கள்</h3>'+items.filter(p=>p.addon).map(row).join('')+
+ '<label>Receive by · பெறும் முறை<select id="method"><option value="delivery">Delivery · விநியோகம்</option><option value="pickup">Local pickup · நேரில் பெறுதல்</option></select></label><p role="status" id="total"></p></div>';
+ let revision=0;
+ host.oninput=async()=>{
+   const current=++revision, selected=host.querySelector('input[name=package]:checked').value;
+   launchQuote=null; options=[]; $('to2').disabled=!!selected;
+   $('extras').hidden=!selected; $('kitSum').parentElement.parentElement.hidden=!!selected;
+   $('kitSum').parentElement.parentElement.style.display=selected?'none':'flex';
+   const cart=Object.create(null);
+   for(const qty of host.querySelectorAll('input[type=number]')){
+     const box=qty.previousElementSibling.firstElementChild;
+     qty.disabled=!box.checked||!selected;
+     if(!qty.disabled) cart[box.value]=qty.valueAsNumber;
+   }
+   if(!selected)return;
+   $('total').textContent='Calculating… / கணக்கிடப்படுகிறது…';
+   try{
+     const r=await fetch(API+'quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart,method:$('method').value})});
+     const q=await r.json();
+     if(current!==revision)return;
+     if(!r.ok||!q.lines)throw Error();
+     $('total').textContent=q.lines.map(l=>l.qty+' × '+l.name+' / '+l.ta+' ₹'+l.unit).join(' · ')+
+       ' · '+(q.method==='pickup'?'Pickup / நேரில்':'Delivery / விநியோகம்')+' ₹'+q.shipping+' · '+q.credits+' alerts / எச்சரிக்கைகள் · Total / மொத்தம் ₹'+q.total;
+     launchQuote=q; $('to2').disabled=false;
+   }catch{if(current===revision)$('total').textContent='Check stock, quantity or delivery method. இருப்பு, எண்ணிக்கை, பெறும் முறையைச் சரிபார்க்கவும்.'}
+ };
+})();
+
 })();
 </script>
 <script src="/assets/pm/pm-ta-order.js"></script><script src="/assets/pm/pm-ui.js"></script><script>window.addEventListener('load',()=>{const dock=document.querySelector('.pm-dock'),host=document.querySelector('header .in');if(dock&&host)host.append(dock)})</script></body></html>
