@@ -87,3 +87,28 @@ begin
  return new;
 end $$;
 create trigger pm_reserve before insert on public.pingme_kit_orders for each row execute function public.pm_reserve();
+
+-- Only catalog orders have stock snapshots. Legacy order workflows stay untouched.
+create function public.pm_cancel_order() returns trigger
+language plpgsql security invoker set search_path='' as $$
+declare line jsonb;
+begin
+ if new.launch_order is distinct from old.launch_order then raise exception 'Immutable order snapshot'; end if;
+ if old.launch_order is null then return new; end if;
+ if old.status='cancelled' and new.status is distinct from old.status then raise exception 'Place a new order'; end if;
+ if new.status='cancelled' and old.status is distinct from 'cancelled' then
+  if old.status in ('dispatched','delivered') then raise exception 'Reconcile shipped items before cancellation'; end if;
+  perform 1 from public.pm_campaign where id=1 for update;
+  for line in select value from jsonb_array_elements(old.launch_order->'lines') order by value->>'sku' loop
+   update public.pm_catalog set stock=stock+(line->>'qty')::int where sku=line->>'sku';
+   if not found then raise exception 'Missing SKU'; end if;
+  end loop;
+  if (old.launch_order->>'promo')::boolean then
+   update public.pm_campaign set used=used-1 where id=1 and restore_cancelled and used>0;
+  end if;
+ end if;
+ return new;
+end $$;
+revoke all on function public.pm_cancel_order() from public,anon,authenticated;
+create trigger pm_cancel before update of status,launch_order on public.pingme_kit_orders
+for each row execute function public.pm_cancel_order();
