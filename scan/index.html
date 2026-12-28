@@ -264,6 +264,7 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
 
       <!-- Message choices are self-explanatory; no extra heading -->
       <div class="message-block">
+        <aside hidden id="itemNotice" role="status" style="white-space:pre-line;overflow-wrap:anywhere;background:#fff2cd;color:#633b03;padding:14px;border-radius:14px"></aside>
         <div id="reasonsContainer" class="space-y-2"></div>
 <aside id="emergencyHelp" hidden style="padding:14px;background:#fff4ed;color:#842314;border-radius:16px;margin-top:10px" aria-live="polite">
 <strong id="emergencyNote"></strong>
@@ -453,6 +454,20 @@ html body #appShell #screen2 .pm-bubble::after{border-top-color:var(--ink)}
     let locationUrl = null;
     let gpsCoords = null;
     let currentSessionId = null;
+    let sessionKey = crypto.randomUUID();
+    if(/^PMX[0-9A-F]{32}$/i.test(TAG_CODE)){
+      fetch(CONFIG.BACKEND_URL+'/api/tag?t='+encodeURIComponent(TAG_CODE),{cache:'no-store'}).then(async r=>{
+        const result=await r.json(), notice=document.getElementById('itemNotice');
+        if(!r.ok||!result.tag){
+          notice.textContent='Tag unavailable / தற்போது கிடைக்கவில்லை';
+          document.getElementById('sendBtn').disabled=true;
+        }else if(result.tag.lost){
+          const t=result.tag;
+          notice.textContent=['Lost item / தொலைந்த பொருள்',t.instructions,t.reward?'Reward / சன்மானம் · '+t.reward:'',t.handover].filter(Boolean).join('\n');
+        }else return;
+        notice.hidden=false;
+      }).catch(()=>{});
+    }
     let sessionClosed = false;
     let timerInterval = null;
     let pollInterval = null;
@@ -1001,7 +1016,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
     async function checkOwnerReply() {
       if (!currentSessionId || replyShown || sessionClosed) return false;
       try {
-        const response = await fetch(`${CONFIG.BACKEND_URL}/api/session?id=${encodeURIComponent(currentSessionId)}`);
+        const response = await fetch(`${CONFIG.BACKEND_URL}/api/session?id=${encodeURIComponent(currentSessionId)}`,{headers:{"X-Session-Key":sessionKey}});
         if (!response.ok) return false;
         const result = await response.json();
         if (result.session && (result.session.owner_reply || result.session.session_status === "replied")) {
@@ -1038,7 +1053,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
       for (let attempt = 0; attempt < 4; attempt++) {
         try {
           const url = `${CONFIG.BACKEND_URL}/api/session/latest?tag_code=${encodeURIComponent(TAG_CODE)}&since=${encodeURIComponent(sinceIso)}`;
-          const response = await fetch(url, { method: "GET", cache: "no-store" });
+          const response = await fetch(url, { method: "GET", cache: "no-store",headers:{"X-Session-Key":sessionKey} });
           if (response.ok) {
             const result = await response.json();
             if (result.success && result.session_id) return result;
@@ -1077,6 +1092,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
       if (btn.disabled) return;
       btn.disabled = true;
       btn.innerHTML = `<span>⏳</span> ${currentLang === "ta" ? "அனுப்புகிறது..." : "SENDING..."}`;
+      sessionKey=crypto.randomUUID();
       const requestStartedAt = new Date(Date.now() - 15000).toISOString();
 
       try {
@@ -1084,7 +1100,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
           method: "POST",
           headers: {"Content-Type":"application/json"},
           body: JSON.stringify({
-            tag_code: TAG_CODE,
+            session_key:sessionKey, tag_code: TAG_CODE,
             category: currentCategory,
             reason,
             custom_message: customMessage,
@@ -1164,7 +1180,7 @@ const pingMeStories = [["vehicle_01_blocked.png","vehicle","My car is blocked! H
         try {
           await fetch(`${CONFIG.BACKEND_URL}/api/session/close`, {
             method:"POST",
-            headers:{"Content-Type":"application/json"},
+            headers:{"Content-Type":"application/json","X-Session-Key":sessionKey},
             body:JSON.stringify({session_id:currentSessionId})
           });
         } catch (err) {}
